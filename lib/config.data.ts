@@ -287,7 +287,6 @@ export const siteConfig = {
         { label: "Licensed & Insured", sub: "CA CSLB certified" },
         { label: "30-Min Callback", sub: "Mon–Sat, 7am–8pm" },
         { label: "Free Estimates", sub: "No obligation" },
-        { label: "4.9 Stars", sub: "87 Google reviews" },
         { label: "Local & Family-Owned", sub: "Merced County" },
       ],
       servicesHeading: "Roofing Services in Merced County",

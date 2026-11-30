@@ -3,7 +3,7 @@
 - Status: in-progress
 - Owner: Isaac Salinas
 - Created: 2026-11-17
-- Updated: 2026-11-23
+- Updated: 2026-11-29
 
 ## Goal
 
@@ -65,6 +65,13 @@
 - 2026-11-17: vercel.app redirect lives in `next.config.mjs` (not Vercel dashboard) so every site project inherits it via `SITE_DOMAIN`.
 
 ## Handoff
+
+### 2026-11-29 — Claude Code (fake review tile removed)
+
+- Completed: removed the "4.9 Stars / N Google reviews" tile from both trust bars (Merced and Hanford); neither figure was backed by a real Google Business Profile. Trust bars now show 4 items. Dropped the orphaned star icon in app/page.tsx so the icon-by-position mapping stays aligned.
+- Validation: tsc, lint, vitest 8/8 (run from a fresh clone; the local checkout was unreadable due to a macOS folder-permission block).
+- Skipped: the home-page reviews section still shows `reviewsRating` 4.9 and `reviewsCount` 87 (Merced) / 4.9 (Hanford) plus placeholder testimonials. Same problem, out of this request's scope; owner should replace with real GBP data or hide the section before pitching.
+- Next step: unchanged (owner inputs for Hanford; ~2026-12-02 GSC Pages re-pull).
 
 ### 2026-11-23 — Claude Code (cross-links + trust bar)
 

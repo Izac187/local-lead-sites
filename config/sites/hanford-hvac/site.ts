@@ -288,7 +288,6 @@ const hanfordHvacConfig = {
         { label: "Licensed & Insured", sub: "CA CSLB C-20" },
         { label: "30-Min Callback", sub: "Mon–Sat, 7am–8pm" },
         { label: "Free Estimates", sub: "No obligation" },
-        { label: "4.9 Stars", sub: "64 Google reviews" },
         { label: "Local & Family-Owned", sub: "Kings County" },
       ],
       servicesHeading: "HVAC Services in Kings County",

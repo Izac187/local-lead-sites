@@ -41,9 +41,6 @@ function ClockIcon() {
 function CheckCircleIcon() {
   return <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--accent-on-dark)" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14" /><polyline points="22 4 12 14.01 9 11.01" /></svg>;
 }
-function StarIcon() {
-  return <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--accent-on-dark)" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" /></svg>;
-}
 function MapPinIcon() {
   return <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--accent-on-dark)" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" /><circle cx="12" cy="10" r="3" /></svg>;
 }
@@ -105,7 +102,7 @@ export default function Home() {
           <div style={{ display: "flex", flexWrap: "wrap", justifyContent: "center" }}>
             {siteConfig.pages.home.trustBar
               .map((item, idx) => ({
-                icon: [<ShieldIcon key="s" />, <ClockIcon key="c" />, <CheckCircleIcon key="ch" />, <StarIcon key="st" />, <MapPinIcon key="m" />][idx],
+                icon: [<ShieldIcon key="s" />, <ClockIcon key="c" />, <CheckCircleIcon key="ch" />, <MapPinIcon key="m" />][idx],
                 ...item,
               }))
               .map(({ icon, label, sub }, i, arr) => (
