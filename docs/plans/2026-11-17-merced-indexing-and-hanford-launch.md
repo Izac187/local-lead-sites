@@ -3,7 +3,7 @@
 - Status: in-progress
 - Owner: Isaac Salinas
 - Created: 2026-11-17
-- Updated: 2026-11-29
+- Updated: 2026-12-07
 
 ## Goal
 
@@ -40,7 +40,8 @@
 - [ ] Confirm Google Business Profile phone verification completed (business.google.com).
 - [ ] Enter Bing Places postcard PIN if the postcard arrived.
 - [ ] Fix Foursquare listing: remove street address (SAB).
-- [ ] Buy Hanford domain; supply phone (Google Voice) + lead email.
+- [x] Buy Hanford domain: hanfordhvac.com, bought on Vercel 2026-12-07 (auto-renew on).
+- [ ] Supply Hanford phone (Google Voice) + lead email.
 - [x] Hanford public URL: https://hanford-hvac-pros.vercel.app (the project's main alias is exempt from Vercel Authentication; the team-suffixed URL is still gated, which is fine). Owner turned Authentication off on the Merced project by mistake; harmless.
 - [ ] Add RESEND_API_KEY + LEAD_EMAIL to hanford-hvac-pros (copy from Merced or new Resend domain).
 - [ ] Add call tracking (CallRail or Google Voice forwarding) so phone leads are counted.
@@ -65,6 +66,14 @@
 - 2026-11-17: vercel.app redirect lives in `next.config.mjs` (not Vercel dashboard) so every site project inherits it via `SITE_DOMAIN`.
 
 ## Handoff
+
+### 2026-12-07 — Claude Code (Hanford domain connected)
+
+- Completed: owner bought hanfordhvac.com on Vercel (Vercel nameservers, no DNS work). Attached hanfordhvac.com to hanford-hvac-pros as the production domain, www.hanfordhvac.com 308 → apex. `SITE_DOMAIN=hanfordhvac.com` set on the project (production). `config/sites/hanford-hvac/site.ts` domain → hanfordhvac.com; placeholder email moved to the owned domain (still TODO owner-input, no mailbox exists).
+- Validation: tsc, lint, vitest 8/8, Hanford build with the new domain; live checks recorded in the session reply.
+- Skipped: phone, lead email, RESEND_API_KEY/LEAD_EMAIL, GSC verification + sitemap (need owner inputs / next step).
+- Surprises or risks: the Vercel MCP connector cannot write production env vars (403); use `vercel env add <KEY> production --project hanford-hvac-pros` with the value on stdin. Decision: domain is hanfordhvac.com (exact match), not the earlier placeholder hanfordhvacpros.com, which is unregistered.
+- Next step: add hanfordhvac.com to Search Console, set `googleVerification`, submit sitemap; then owner phone + lead email + Resend env, test lead.
 
 ### 2026-11-29 — Claude Code (fake review tile removed)
 

@@ -19,8 +19,8 @@ const hanfordHvacConfig = {
     "Licensed and insured HVAC contractors serving Hanford, CA. AC installation, repair, furnace and heating, ductwork, and maintenance. Free estimates, same-day service.",
   phone: "(559) 585-4000", // TODO(owner-input)
   phoneHref: "tel:+15595854000", // TODO(owner-input)
-  email: "info@hanfordhvacpros.com", // TODO(owner-input)
-  domain: "hanfordhvacpros.com", // TODO(owner-input)
+  email: "info@hanfordhvac.com", // TODO(owner-input)
+  domain: "hanfordhvac.com",
 
   address: {
     city: "Hanford",
