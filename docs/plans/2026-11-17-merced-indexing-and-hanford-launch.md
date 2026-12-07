@@ -67,6 +67,14 @@
 
 ## Handoff
 
+### 2026-12-07 (later) — Claude Code (shared lead sender)
+
+- Decision: lead emails for every site will send from one neutral domain, apexvalleyleads.com (owner bought it on Vercel 2026-12-07), so contractors never see another site's domain. Chosen over verifying each site domain in Resend (free plan = one domain).
+- Completed: `app/api/lead/route.ts` reads `LEAD_FROM_EMAIL` for the sender address; unset falls back to `noreply@<site domain>`, so nothing changes in production until the env is set.
+- Validation: tsc, lint, vitest 8/8, Merced build.
+- Skipped / pending owner: add apexvalleyleads.com in Resend and paste DNS records; new Hanford Gmail + Google Voice number; RESEND_API_KEY on hanford-hvac-pros.
+- Next step: add Resend DNS records on Vercel DNS, wait for verification, set `LEAD_FROM_EMAIL=leads@apexvalleyleads.com` on BOTH projects (CLI, production), redeploy, send a test lead on each site.
+
 ### 2026-12-07 — Claude Code (Hanford domain connected)
 
 - Completed: owner bought hanfordhvac.com on Vercel (Vercel nameservers, no DNS work). Attached hanfordhvac.com to hanford-hvac-pros as the production domain, www.hanfordhvac.com 308 → apex. `SITE_DOMAIN=hanfordhvac.com` set on the project (production). `config/sites/hanford-hvac/site.ts` domain → hanfordhvac.com; placeholder email moved to the owned domain (still TODO owner-input, no mailbox exists).

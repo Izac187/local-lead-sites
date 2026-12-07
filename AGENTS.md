@@ -63,6 +63,9 @@ Key routing rules:
 - Custom domain: mercedroofingpro.com live (Hostinger nameservers → ns1/ns2.vercel-dns.com, propagated 2026-05-16)
 - Merced env vars: RESEND_API_KEY, LEAD_EMAIL, SITE_DOMAIN=mercedroofingpro.com (drives sitemap host + *.vercel.app 301; added 2026-11-17)
 - Hanford HVAC Vercel project: izac187s-projects/hanford-hvac-pros (prj_rzkItL3TLaPcOHXMUmbdX6gufwq5), same repo, env NEXT_PUBLIC_SITE=hanford-hvac. Created 2026-11-17; live at https://hanford-hvac-pros.vercel.app, no custom domain yet. Needs RESEND_API_KEY, LEAD_EMAIL, SITE_DOMAIN once the domain exists.
+- Hanford domain: hanfordhvac.com (bought on Vercel 2026-12-07, attached to hanford-hvac-pros, www 308 → apex, SITE_DOMAIN set).
+- Shared lead sender: apexvalleyleads.com (Vercel, 2026-12-07). `LEAD_FROM_EMAIL` env overrides the per-site `noreply@<domain>` sender; set it on every site project once the domain is verified in Resend.
+- Vercel MCP cannot write production env vars (403); use `vercel env add <KEY> production --project <name>` with the value on stdin.
 - Multi-site rule: one repo, one Vercel project per site. New site = config/sites/<slug>/ + registry entry + Vercel project with NEXT_PUBLIC_SITE=<slug>.
 
 <!-- agent-handoff-protocol:v1 -->

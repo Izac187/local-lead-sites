@@ -94,7 +94,8 @@ export async function POST(req: NextRequest) {
     : null;
 
   const { error } = await resend.emails.send({
-    from: `${siteConfig.siteName} <noreply@${siteConfig.domain}>`,
+    // LEAD_FROM_EMAIL: shared Resend-verified sender for every site; unset = this site's own domain.
+    from: `${siteConfig.siteName} <${process.env.LEAD_FROM_EMAIL ?? `noreply@${siteConfig.domain}`}>`,
     to: [toEmail],
     subject: `New Lead: ${name}${cityLabel ? ` — ${cityLabel}` : ""} | ${siteConfig.siteName}`,
     text: [
