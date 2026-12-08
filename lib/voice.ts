@@ -1,0 +1,72 @@
+import { createHmac, timingSafeEqual } from "node:crypto";
+
+type Params = Record<string, string>;
+
+export interface VoiceConfig {
+  siteName: string;
+  /** Owner phone the tracking number forwards to, E.164. */
+  forwardTo: string;
+  /** Public URL of the voice route, no query string. */
+  baseUrl: string;
+}
+
+/** Twilio request signature: HMAC-SHA1 over the URL plus sorted key+value pairs, base64. */
+export function twilioSignature(authToken: string, url: string, params: Params): string {
+  const data = Object.keys(params)
+    .sort()
+    .reduce((acc, key) => acc + key + params[key], url);
+  return createHmac("sha1", authToken).update(data, "utf8").digest("base64");
+}
+
+export function isValidTwilioRequest(
+  authToken: string,
+  signature: string | null,
+  url: string,
+  params: Params
+): boolean {
+  if (!signature) return false;
+  const expected = Buffer.from(twilioSignature(authToken, url, params));
+  const given = Buffer.from(signature);
+  return expected.length === given.length && timingSafeEqual(expected, given);
+}
+
+const xml = (body: string) => `<?xml version="1.0" encoding="UTF-8"?><Response>${body}</Response>`;
+
+/**
+ * TwiML for each step of an inbound call:
+ * incoming -> ring the owner; whisper -> played to the owner, who presses 1;
+ * accept -> bridge or drop; after -> voicemail if never bridged; recorded -> goodbye.
+ * Pressing 1 keeps the owner's personal voicemail from "answering" the call.
+ */
+export function voiceTwiml(step: string, params: Params, cfg: VoiceConfig): string | null {
+  const url = (s: string) => `${cfg.baseUrl}?step=${s}`;
+  switch (step) {
+    case "incoming":
+      return xml(
+        `<Dial timeout="20" answerOnBridge="true" action="${url("after")}">` +
+          `<Number url="${url("whisper")}">${cfg.forwardTo}</Number></Dial>`
+      );
+    case "whisper":
+      return xml(
+        `<Gather numDigits="1" timeout="8" action="${url("accept")}">` +
+          `<Say>${cfg.siteName} lead. Press 1 to connect.</Say></Gather><Hangup/>`
+      );
+    case "accept":
+      return xml(params.Digits === "1" ? "" : "<Hangup/>");
+    case "after": {
+      const bridged = params.DialBridged
+        ? params.DialBridged === "true"
+        : params.DialCallStatus === "completed";
+      if (bridged) return xml("<Hangup/>");
+      return xml(
+        `<Say>Thanks for calling ${cfg.siteName}. We can't take your call right now. ` +
+          `Please leave your name, number, and what you need after the beep, and we will call you back.</Say>` +
+          `<Record maxLength="120" playBeep="true" action="${url("recorded")}"/><Hangup/>`
+      );
+    }
+    case "recorded":
+      return xml("<Say>Thank you. Goodbye.</Say><Hangup/>");
+    default:
+      return null;
+  }
+}
