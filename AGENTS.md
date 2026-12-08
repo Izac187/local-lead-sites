@@ -14,12 +14,11 @@ Key routing rules:
 - Design review of a plan → invoke /plan-design-review
 - Developer experience of a plan → invoke /plan-devex-review
 - "Review everything", full review pipeline → invoke /autoplan
-- Bugs, errors, "why is this broken", "wtf", "this doesn't work" → invoke /investigate
 - Test the site, find bugs, "does this work" → invoke /qa (or /qa-only for report only)
 - Code review, check the diff, "look at my changes" → invoke /review
 - Visual polish, design audit, "this looks off" → invoke /design-review
 - Developer experience audit, try onboarding → invoke /devex-review
-- Ship, deploy, create a PR, "send it" → invoke /ship
+- Ship, deploy, create a PR, "send it" → invoke /gstack-ship
 - Merge + deploy + verify → invoke /land-and-deploy
 - Configure deployment → invoke /setup-deploy
 - Post-deploy monitoring → invoke /canary
@@ -31,7 +30,6 @@ Key routing rules:
 - Upgrade gstack → invoke /gstack-upgrade
 - Save progress, "save my work" → invoke /context-save
 - Resume, restore, "where was I" → invoke /context-restore
-- Security audit, OWASP, "is this secure" → invoke /cso
 - Make a PDF, document, publication → invoke /make-pdf
 - Launch real browser for QA → invoke /open-gstack-browser
 - Import cookies for authenticated testing → invoke /setup-browser-cookies
@@ -39,6 +37,9 @@ Key routing rules:
 - Review what gstack has learned → invoke /learn
 - Tune question sensitivity → invoke /plan-tune
 - Code quality dashboard → invoke /health
+- Run the checks and tests until green while coding → invoke /build-check (was /verify)
+
+gstack 1.109 (2026-12-08) renamed /ship to /gstack-ship and /verify to /build-check, and removed /investigate and /cso: for bugs and security audits, ask directly instead of invoking a skill.
 
 ## Deploy Configuration (configured by /setup-deploy)
 - Platform: Vercel
