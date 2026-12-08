@@ -52,7 +52,7 @@
 - [x] `curl -I https://merced-roofing-pros.vercel.app/` returns 308 → mercedroofingpro.com (verified 2026-11-17).
 - [ ] GSC shows ≥ 15 indexed pages for mercedroofingpro.com within 3 weeks.
 - [x] Hanford Vercel project builds with `NEXT_PUBLIC_SITE=hanford-hvac` (deployment READY 2026-11-17; URL behind Vercel Authentication until disabled).
-- [ ] Hanford custom domain live, GSC verified, sitemap submitted, test lead email received.
+- [x] Hanford custom domain live, GSC verified, sitemap submitted, test lead email received (owner confirmed 2026-12-08).
 
 ## Out of scope
 
@@ -75,7 +75,8 @@
 - Skipped: owner confirmation that the test lead reached the Gmail inbox; owner test calls through the whisper/voicemail flow; voicemail email check.
 - Surprises or risks: two earlier key values were rejected by Resend ("API key is invalid"); the route used to return a bare 500 with no log, which hid this. `vercel env add` has no prompt in a non-interactive shell; pipe the value on stdin.
 - Pending owner: confirm test email arrived (check spam); two test calls; older items (GBP, Bing PIN, Foursquare, reviews section).
-- Next step: on owner confirmation, tick the acceptance criterion "test lead email received"; request indexing for key Hanford URLs in GSC.
+- Owner confirmed the test lead arrived in the Hanford Gmail (2026-12-08).
+- Next step: owner test calls (accept with 1; one to voicemail) and voicemail email check; then request indexing for key Hanford URLs in GSC.
 
 ### 2026-12-07 (Hanford call whisper + voicemail) — Claude Code
 
