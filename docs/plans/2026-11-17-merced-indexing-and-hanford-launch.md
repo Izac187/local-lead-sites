@@ -42,7 +42,7 @@
 - [ ] Fix Foursquare listing: remove street address (SAB).
 - [x] Buy Hanford domain: hanfordhvac.com, bought on Vercel 2026-12-07 (auto-renew on).
 - [x] Hanford phone: Twilio (559) 796-1710, bought 2026-12-07, forwards to owner cell (Google Voice refused a second number on the same phone).
-- [ ] Supply Hanford lead email (new Gmail).
+- [x] Hanford lead email: hanfordhvacpros@gmail.com (set 2026-12-08).
 - [x] Hanford public URL: https://hanford-hvac-pros.vercel.app (the project's main alias is exempt from Vercel Authentication; the team-suffixed URL is still gated, which is fine). Owner turned Authentication off on the Merced project by mistake; harmless.
 - [ ] Add RESEND_API_KEY + LEAD_EMAIL to hanford-hvac-pros (copy from Merced or new Resend domain).
 - [ ] Add call tracking so phone leads are counted. Hanford: Twilio call logs now cover this; Merced still open.
@@ -67,6 +67,15 @@
 - 2026-11-17: vercel.app redirect lives in `next.config.mjs` (not Vercel dashboard) so every site project inherits it via `SITE_DOMAIN`.
 
 ## Handoff
+
+### 2026-12-08 — Claude Code (Hanford lead email)
+
+- Completed: `LEAD_EMAIL=hanfordhvacpros@gmail.com` and a working `RESEND_API_KEY` set on hanford-hvac-pros; site `email` placeholder replaced; `/api/lead` now logs the Resend error when a send fails (both sites).
+- Validation: tsc, lint, vitest 17/17, Hanford build. Key probed against Resend before saving. Live POST to https://hanfordhvac.com/api/lead returned 200 `{"ok":true}`.
+- Skipped: owner confirmation that the test lead reached the Gmail inbox; owner test calls through the whisper/voicemail flow; voicemail email check.
+- Surprises or risks: two earlier key values were rejected by Resend ("API key is invalid"); the route used to return a bare 500 with no log, which hid this. `vercel env add` has no prompt in a non-interactive shell; pipe the value on stdin.
+- Pending owner: confirm test email arrived (check spam); two test calls; older items (GBP, Bing PIN, Foursquare, reviews section).
+- Next step: on owner confirmation, tick the acceptance criterion "test lead email received"; request indexing for key Hanford URLs in GSC.
 
 ### 2026-12-07 (Hanford call whisper + voicemail) — Claude Code
 
