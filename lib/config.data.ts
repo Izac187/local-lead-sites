@@ -294,14 +294,6 @@ export const siteConfig = {
       estimatorSubcopy:
         "Merced County labor rates run about 10% below Bay Area averages. Get a realistic range in 30 seconds — before you talk to anyone.",
       estimatorSteps: ["Pick your roof size", "Choose your material", "See your estimate"],
-      reviewsRating: "4.9",
-      reviewsCount: "87",
-      reviewsHeading: "Trusted by Merced Homeowners",
-      testimonials: [
-        { stars: 5, text: "Called at 8am after last night's storm. They were on my roof by noon. No drama, no upsell. Leak fixed, showed me photos of the repair. Will use again.", name: "Maria R.", city: "Merced", date: "March 2026" },
-        { stars: 5, text: "Got three quotes. These guys were mid-range on price but the most professional. Showed up on time, cleaned up completely. My neighbor hired them the next week.", name: "James T.", city: "Atwater", date: "January 2026" },
-        { stars: 5, text: "I was nervous about being ripped off — I know nothing about roofs. They gave me a written estimate and walked me through every line. No surprises at the end.", name: "Sandra K.", city: "Los Banos", date: "February 2026" },
-      ],
     },
     about: {
       metaTitle: "About Merced Roofing Pros | Licensed C-39 Contractor Merced CA",

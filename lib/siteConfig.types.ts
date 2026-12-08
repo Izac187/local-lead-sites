@@ -5,14 +5,6 @@ export interface QA {
   a: string;
 }
 
-export interface Testimonial {
-  stars: number;
-  text: string;
-  name: string;
-  city: string;
-  date: string;
-}
-
 /**
  * The contract every site's config must satisfy. Widened (mutable arrays, plain
  * string/number) so any site — Merced roofing, Hanford HVAC, etc. — can implement it.
@@ -174,10 +166,6 @@ export interface SiteConfig {
       estimatorHeading: string;
       estimatorSubcopy: string;
       estimatorSteps: string[];
-      reviewsRating: string;
-      reviewsCount: string;
-      reviewsHeading: string;
-      testimonials: Testimonial[];
     };
     about: {
       metaTitle: string;

@@ -148,6 +148,8 @@ On `#1A1208` and `#2C1A0E`:
 - Mobile: center-aligned, dividers hidden
 
 ### Reviews
+> Removed from both sites 2026-12-08 at the owner's request: the rating, count and testimonials were placeholders, not real reviews. Bring the section back only with real Google reviews. The spec below is kept for that.
+
 - White section background
 - Google G SVG (full color) next to rating score
 - Review cards: bleached concrete bg, `1.5px warm border`, `border-radius: 12px`

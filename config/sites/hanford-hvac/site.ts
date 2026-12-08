@@ -294,14 +294,6 @@ const hanfordHvacConfig = {
       estimatorSubcopy:
         "Kings County equipment and labor costs, not national averages. Get a realistic range in 30 seconds — before you talk to anyone.",
       estimatorSteps: ["Enter your home size", "Choose your system", "See your estimate"],
-      reviewsRating: "4.9",
-      reviewsCount: "64",
-      reviewsHeading: "Trusted by Hanford Homeowners",
-      testimonials: [
-        { stars: 5, text: "AC died during the July heat wave. Called at 7am, they had a tech out by 11 and cool air back on by early afternoon. Fair price, no upsell.", name: "Robert M.", city: "Hanford", date: "July 2026" },
-        { stars: 5, text: "Got three bids on a full system replacement. These guys sized it right — the others just quoted the biggest unit. House is comfortable and my summer bill dropped.", name: "Angela P.", city: "Lemoore", date: "May 2026" },
-        { stars: 5, text: "Furnace quit on the coldest foggy morning of the year. They walked me through the repair, showed me the failed part, no surprises on the bill. Honest crew.", name: "David S.", city: "Corcoran", date: "January 2026" },
-      ],
     },
     about: {
       metaTitle: "About Hanford HVAC Pros | Licensed C-20 Contractor Hanford CA",

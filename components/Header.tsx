@@ -24,7 +24,6 @@ export default function Header() {
           {[
             { href: "#services", label: "Services" },
             { href: "#estimate", label: "Estimate" },
-            { href: "#reviews", label: "Reviews" },
             { href: "#faq", label: "FAQ" },
           ].map(({ href, label }) => (
             <a

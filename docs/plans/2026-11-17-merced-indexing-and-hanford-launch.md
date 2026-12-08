@@ -68,6 +68,13 @@
 
 ## Handoff
 
+### 2026-12-08 (reviews removed) — Claude Code
+
+- Completed: homepage reviews section removed from both sites at the owner's request (rating 4.9, counts 87/64 and three testimonials per site were placeholders). Removed the section and its GoogleG/Star helpers in `app/page.tsx`, the "Reviews" header nav link, the config fields in both site configs, and the `Testimonial` type. Root DESIGN.md keeps the spec with a note.
+- Validation: tsc, lint, vitest 17/17, both site builds; live check of both home pages.
+- Skipped: nothing replaces the section; calculator now runs straight into FAQ.
+- Next step: bring reviews back only with real Google reviews; remaining owner items (GBP, Bing PIN, Foursquare, Merced call tracking).
+
 ### 2026-12-08 — Claude Code (Hanford lead email)
 
 - Completed: `LEAD_EMAIL=hanfordhvacpros@gmail.com` and a working `RESEND_API_KEY` set on hanford-hvac-pros; site `email` placeholder replaced; `/api/lead` now logs the Resend error when a send fails (both sites).
