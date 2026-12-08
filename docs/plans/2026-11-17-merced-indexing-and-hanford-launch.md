@@ -68,6 +68,15 @@
 
 ## Handoff
 
+### 2026-12-07 (Hanford call whisper + voicemail) — Claude Code
+
+- Completed: `/api/voice` Twilio webhook (`app/api/voice/route.ts`, logic in `lib/voice.ts`). Rings the owner 20s, whisper "<site name> lead. Press 1 to connect.", bridges on 1, otherwise voicemail greeting + up to 120s recording, then emails a link via Resend. Twilio signature checked on every request. `TWILIO_AUTH_TOKEN` and `CALL_FORWARD_TO` set (sensitive, production) on hanford-hvac-pros. Number's voice URL now https://hanfordhvac.com/api/voice; the Studio flow stays as the fallback URL (plain forward) if the site is unreachable.
+- Validation: tsc, lint, vitest 17/17, both site builds. Live: unsigned POST 403; signed requests return the expected TwiML for every step; Merced returns 404 (not configured). Owner confirmed the plain forward rang before this change.
+- Skipped: real call through the new flow (owner to test: accept with 1, and let one go to voicemail). Voicemail EMAIL cannot send until RESEND_API_KEY and LEAD_EMAIL exist on hanford-hvac-pros; recordings are kept in Twilio (Console -> Monitor -> Logs -> Call recordings) meanwhile.
+- Surprises or risks: voicemail-vs-connected is decided by Twilio's `DialBridged` field, falling back to `DialCallStatus`; unproven until a real unanswered call. The SMS auto-reply in `/api/lead` still stays off because TWILIO_ACCOUNT_SID and TWILIO_FROM_NUMBER are not set; do not add them before A2P 10DLC registration.
+- Pending owner: test calls; Hanford Gmail for LEAD_EMAIL; RESEND_API_KEY on hanford-hvac-pros.
+- Next step: after owner test calls, fix anything they report; then lead inbox + Resend key, Hanford test lead, voicemail email check.
+
 ### 2026-12-07 (Hanford phone) — Claude Code
 
 - Completed: Twilio account upgraded + Trust Hub profile approved by owner. Bought (559) 796-1710 (Hanford rate center, PNb49d61f4f64adb02d11b29c9d7d309a9). Studio flow FW4b4a5289acef9c59b86d6be65c460265 ("Hanford HVAC forward") rings the owner's cell for 30s with the caller's number as caller ID; the number's voice webhook points at it. Placeholder phone replaced in `config/sites/hanford-hvac/site.ts` and `services.ts`.
