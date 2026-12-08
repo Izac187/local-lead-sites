@@ -70,10 +70,10 @@
 ### 2026-12-07 (evening) — Claude Code (shared sender live)
 
 - Completed: Resend DNS (DKIM, 2 SPF CNAMEs, DMARC) added to apexvalleyleads.com on Vercel DNS; owner verified the domain in Resend. `LEAD_FROM_EMAIL=leads@apexvalleyleads.com` set on merced-roofing-pros and hanford-hvac-pros (production); both redeployed.
-- Validation: POST to https://mercedroofingpro.com/api/lead returned 200 `{"ok":true}` (Resend accepted the send). Inbox arrival not yet confirmed by owner.
+- Validation: POST to https://mercedroofingpro.com/api/lead returned 200 `{"ok":true}` (Resend accepted the send). Owner confirmed the test email arrived (2026-12-07).
 - Surprises or risks: mercedroofingpro.com has NO Resend DNS records (no DKIM/SPF/DMARC on Vercel DNS). They were most likely lost at the 2026-05-16 nameserver move from Hostinger to Vercel, so Merced lead emails may have been failing since then. Owner saw the Merced domain as offline in Resend. No longer matters for sending now that the shared sender is used.
 - Pending owner: RESEND_API_KEY on hanford-hvac-pros; Hanford Gmail + Google Voice number.
-- Next step: owner confirms the Merced test email arrived; then Hanford key, LEAD_EMAIL, phone, test lead; then GSC for hanfordhvac.com.
+- Next step: Hanford key, LEAD_EMAIL, phone, test lead; then GSC for hanfordhvac.com.
 
 ### 2026-12-07 (later) — Claude Code (shared lead sender)
 
