@@ -41,10 +41,11 @@
 - [ ] Enter Bing Places postcard PIN if the postcard arrived.
 - [ ] Fix Foursquare listing: remove street address (SAB).
 - [x] Buy Hanford domain: hanfordhvac.com, bought on Vercel 2026-12-07 (auto-renew on).
-- [ ] Supply Hanford phone (Google Voice) + lead email.
+- [x] Hanford phone: Twilio (559) 796-1710, bought 2026-12-07, forwards to owner cell (Google Voice refused a second number on the same phone).
+- [ ] Supply Hanford lead email (new Gmail).
 - [x] Hanford public URL: https://hanford-hvac-pros.vercel.app (the project's main alias is exempt from Vercel Authentication; the team-suffixed URL is still gated, which is fine). Owner turned Authentication off on the Merced project by mistake; harmless.
 - [ ] Add RESEND_API_KEY + LEAD_EMAIL to hanford-hvac-pros (copy from Merced or new Resend domain).
-- [ ] Add call tracking (CallRail or Google Voice forwarding) so phone leads are counted.
+- [ ] Add call tracking so phone leads are counted. Hanford: Twilio call logs now cover this; Merced still open.
 
 ## Acceptance criteria
 
@@ -66,6 +67,15 @@
 - 2026-11-17: vercel.app redirect lives in `next.config.mjs` (not Vercel dashboard) so every site project inherits it via `SITE_DOMAIN`.
 
 ## Handoff
+
+### 2026-12-07 (Hanford phone) — Claude Code
+
+- Completed: Twilio account upgraded + Trust Hub profile approved by owner. Bought (559) 796-1710 (Hanford rate center, PNb49d61f4f64adb02d11b29c9d7d309a9). Studio flow FW4b4a5289acef9c59b86d6be65c460265 ("Hanford HVAC forward") rings the owner's cell for 30s with the caller's number as caller ID; the number's voice webhook points at it. Placeholder phone replaced in `config/sites/hanford-hvac/site.ts` and `services.ts`.
+- Validation: Twilio API read-back shows the number in-use with voice -> flow. tsc, lint, vitest, Hanford build.
+- Skipped: live test call (owner to dial the number). SMS auto-reply stays off: TWILIO_* env vars are NOT set on Vercel, and a local number needs A2P 10DLC registration before it may text. No voicemail or call whisper on the flow yet.
+- Surprises or risks: Google Voice allows one Voice number per real phone number, so a second Voice line was not possible. Twilio credentials live only in `~/.twilio-hanford.env` on the owner's machine (not in the repo, not on Vercel).
+- Pending owner: Hanford Gmail for LEAD_EMAIL; RESEND_API_KEY on hanford-hvac-pros.
+- Next step: owner calls (559) 796-1710 to confirm it rings; then lead inbox + Resend key, Hanford test lead, replace placeholder `email` in site.ts.
 
 ### 2026-12-07 (night) — Claude Code (Hanford GSC)
 

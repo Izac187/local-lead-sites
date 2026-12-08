@@ -3,8 +3,8 @@ import type { SiteConfig } from "@/lib/siteConfig.types";
 // Design system: config/sites/hanford-hvac/DESIGN.md ("Pool at Dusk").
 // theme tokens below are injected as CSS custom properties by app/layout.tsx.
 //
-// TODO(owner-input): phone, phoneHref, email are
-// PLACEHOLDERS. Confirm real values with the owner before launch (see Task 23).
+// TODO(owner-input): email is a PLACEHOLDER. Confirm the real value with the
+// owner before launch (see Task 23). Phone is a Twilio number (set 2026-12-07).
 
 const hanfordHvacConfig = {
   niche: "HVAC",
@@ -17,8 +17,8 @@ const hanfordHvacConfig = {
   tagline: "Hanford HVAC — Free Estimates · Licensed & Insured",
   description:
     "Licensed and insured HVAC contractors serving Hanford, CA. AC installation, repair, furnace and heating, ductwork, and maintenance. Free estimates, same-day service.",
-  phone: "(559) 585-4000", // TODO(owner-input)
-  phoneHref: "tel:+15595854000", // TODO(owner-input)
+  phone: "(559) 796-1710",
+  phoneHref: "tel:+15597961710",
   email: "info@hanfordhvac.com", // TODO(owner-input)
   domain: "hanfordhvac.com",
 
@@ -249,7 +249,7 @@ const hanfordHvacConfig = {
     locationPage: {
       metaTitle: "HVAC Contractor {city}, CA | Free Estimates | Hanford HVAC Pros",
       metaDescription:
-        "Licensed HVAC contractor in {city}, CA. AC installation, repair, heating, and ductwork. Serving {zips}. Call (559) 585-4000.",
+        "Licensed HVAC contractor in {city}, CA. AC installation, repair, heating, and ductwork. Serving {zips}. Call (559) 796-1710.",
       ogTitle: "HVAC Contractor in {city}, CA",
       ogDescription:
         "Expert AC installation and repair in {city}, CA. Same-day service. Licensed & insured. Free estimates.",
@@ -307,7 +307,7 @@ const hanfordHvacConfig = {
     about: {
       metaTitle: "About Hanford HVAC Pros | Licensed C-20 Contractor Hanford CA",
       metaDescription:
-        "Hanford HVAC Pros is a licensed, insured C-20 HVAC contractor serving Kings County, CA. AC installation, repair, furnace & ductwork. Free estimates — (559) 585-4000.",
+        "Hanford HVAC Pros is a licensed, insured C-20 HVAC contractor serving Kings County, CA. AC installation, repair, furnace & ductwork. Free estimates — (559) 796-1710.",
       paragraphs: [
         "We're an HVAC contractor based in Hanford, California. We serve homeowners and property managers across Kings County with AC installation, repair, heating, and ductwork.",
         "The Central Valley is hard on HVAC systems: 105°F+ summers run compressors for months, ag dust clogs condenser coils, and tule-fog winters demand reliable heat. Equipment sized for a coastal climate fails early here. We size and install for valley conditions.",
@@ -330,7 +330,7 @@ const hanfordHvacConfig = {
     contact: {
       metaTitle: "Contact Hanford HVAC Pros | Free HVAC Estimate Hanford CA",
       metaDescription:
-        "Get a free HVAC estimate in Hanford, CA. Call (559) 585-4000 or submit our quick form — a licensed technician calls back within 30 minutes, Mon–Sat 7am–8pm.",
+        "Get a free HVAC estimate in Hanford, CA. Call (559) 796-1710 or submit our quick form — a licensed technician calls back within 30 minutes, Mon–Sat 7am–8pm.",
     },
     calculator: {
       metaTitle: "HVAC Cost Calculator — Hanford, CA",

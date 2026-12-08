@@ -7,7 +7,7 @@ const hvacServices: ServicePageData[] = [
     h1: "AC Installation in Hanford, CA",
     metaTitle: "AC Installation Hanford CA | Central AC & Heat Pumps | Hanford HVAC Pros",
     metaDescription:
-      "Central AC and heat pump installation in Hanford, CA. SEER2-compliant systems sized for Kings County heat. Licensed C-20 contractor. Free estimates — (559) 585-4000.",
+      "Central AC and heat pump installation in Hanford, CA. SEER2-compliant systems sized for Kings County heat. Licensed C-20 contractor. Free estimates — (559) 796-1710.",
     summary:
       "A new AC system is the right call when your unit is 12+ years old, the compressor has failed, or repeated repairs no longer hold through the summer. We install central AC, heat pumps, and ductless systems sized for your home's actual load across Kings County.",
     bullets: [
@@ -42,7 +42,7 @@ const hvacServices: ServicePageData[] = [
     h1: "AC Repair in Hanford, CA",
     metaTitle: "AC Repair Hanford CA | Same-Day Cooling Service | Hanford HVAC Pros",
     metaDescription:
-      "Fast AC repair in Hanford, CA. No cooling, weak airflow, frozen coils, failed capacitors. Same-day service in summer. Call (559) 585-4000.",
+      "Fast AC repair in Hanford, CA. No cooling, weak airflow, frozen coils, failed capacitors. Same-day service in summer. Call (559) 796-1710.",
     summary:
       "A dead AC in 105°F Kings County heat can't wait. Our repair techs cover Hanford and surrounding communities, responding same day during cooling season for no-cooling calls, weak airflow, frozen coils, refrigerant leaks, and electrical failures.",
     bullets: [
@@ -77,7 +77,7 @@ const hvacServices: ServicePageData[] = [
     h1: "Furnace & Heating Repair — Hanford, CA",
     metaTitle: "Furnace Repair Hanford CA | Heating Service & Install | Hanford HVAC Pros",
     metaDescription:
-      "Furnace and heating repair, replacement, and tune-ups in Hanford, CA. Gas furnaces and heat pumps. Safety inspections included. Call (559) 585-4000.",
+      "Furnace and heating repair, replacement, and tune-ups in Hanford, CA. Gas furnaces and heat pumps. Safety inspections included. Call (559) 796-1710.",
     summary:
       "Tule-fog winters and valley cold snaps make reliable heat a real need in Kings County. We repair, replace, and tune gas furnaces and heat pumps, with a combustion and carbon-monoxide safety check on every heating visit.",
     bullets: [
@@ -112,7 +112,7 @@ const hvacServices: ServicePageData[] = [
     h1: "Ductwork Repair & Replacement — Hanford, CA",
     metaTitle: "Ductwork Hanford CA | Duct Sealing & Replacement | Hanford HVAC Pros",
     metaDescription:
-      "Duct sealing, repair, and replacement in Hanford, CA. Cut cooling bills and fix uneven rooms. Licensed C-20 contractor. Free estimates — (559) 585-4000.",
+      "Duct sealing, repair, and replacement in Hanford, CA. Cut cooling bills and fix uneven rooms. Licensed C-20 contractor. Free estimates — (559) 796-1710.",
     summary:
       "Leaky ducts waste up to 30% of the air your system produces — a big deal when your AC runs for months in valley heat. We seal, repair, and replace ductwork to fix uneven rooms, weak airflow, and high summer bills across Kings County.",
     bullets: [
@@ -147,7 +147,7 @@ const hvacServices: ServicePageData[] = [
     h1: "HVAC Maintenance & Tune-Ups — Hanford, CA",
     metaTitle: "HVAC Maintenance Hanford CA | AC & Furnace Tune-Ups | Hanford HVAC Pros",
     metaDescription:
-      "Seasonal HVAC maintenance and tune-ups in Hanford, CA. Keep your system efficient through valley heat and cold. Maintenance plans available. Call (559) 585-4000.",
+      "Seasonal HVAC maintenance and tune-ups in Hanford, CA. Keep your system efficient through valley heat and cold. Maintenance plans available. Call (559) 796-1710.",
     summary:
       "Kings County systems work harder than most — months of 100°F+ cooling, ag dust on every coil, and fog-season heating. Seasonal maintenance keeps efficiency up, catches small failures before they strand you, and keeps manufacturer warranties valid.",
     bullets: [
@@ -182,7 +182,7 @@ const hvacServices: ServicePageData[] = [
     h1: "Emergency HVAC Repair — Kings County",
     metaTitle: "Emergency HVAC Repair Hanford CA | Same-Day AC & Heat | Hanford HVAC Pros",
     metaDescription:
-      "Emergency HVAC repair in Hanford, CA. No cooling in a heat wave or no heat in a cold snap. Same-day dispatch. Call now: (559) 585-4000.",
+      "Emergency HVAC repair in Hanford, CA. No cooling in a heat wave or no heat in a cold snap. Same-day dispatch. Call now: (559) 796-1710.",
     summary:
       "When your AC quits in a July heat wave or your furnace dies on the coldest foggy morning, you need a tech fast. We dispatch same-day emergency service across Hanford, Lemoore, Corcoran, and Armona, Mon–Sat, 7am–8pm.",
     bullets: [
