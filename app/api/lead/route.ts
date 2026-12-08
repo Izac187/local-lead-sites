@@ -113,6 +113,7 @@ export async function POST(req: NextRequest) {
   });
 
   if (error) {
+    console.error("Resend lead email error:", error);
     return NextResponse.json({ error: "Failed to send" }, { status: 500 });
   }
 
