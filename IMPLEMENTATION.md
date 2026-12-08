@@ -68,7 +68,7 @@ Update this file at the end of each session alongside `/context-save`.
 - [ ] Track lead-to-close conversion rate
 
 ## Phase 8 — Clone to Sites 2–6 🔲
-- [ ] Hanford HVAC — content + Vercel project live on preview URL (2026-11-17); domain, Resend, GSC pending
+- [x] Hanford HVAC — live at hanfordhvac.com (2026-12-07): domain, GSC + sitemap, lead email, Twilio phone (559) 796-1710 with whisper + voicemail. Open: GBP/citations, real reviews
 - [ ] Madera Plumbing
 - [ ] Tulare Tree Service
 - [ ] Madera Fence
@@ -96,3 +96,4 @@ Update this file at the end of each session alongside `/context-save`.
 | 2026-07-14 → 08-21 | Multi-site monorepo refactor (config/sites), Hanford HVAC content authored, SEO quick wins |
 | 2026-11-18 | Hanford design system (Pool at Dusk) + per-site theme tokens wired; Merced visually unchanged. `config/sites/hanford-hvac/DESIGN.md` |
 | 2026-11-17 | GSC diagnosis: 1/23 pages indexed, vercel.app duplicate ranking Jun–Oct. Sitemap resubmitted, *.vercel.app 308 → custom domain live, Hanford Vercel project created. Plan: docs/plans/2026-11-17-merced-indexing-and-hanford-launch.md |
+| 2026-12-07 → 08 | Hanford launch: hanfordhvac.com bought + connected, GSC verified + sitemap submitted, shared lead sender apexvalleyleads.com (`LEAD_FROM_EMAIL`, also fixed Merced lead email), Twilio number (559) 796-1710 with `/api/voice` whisper + voicemail, lead inbox hanfordhvacpros@gmail.com. Owner confirmed test lead, both test calls and voicemail email |

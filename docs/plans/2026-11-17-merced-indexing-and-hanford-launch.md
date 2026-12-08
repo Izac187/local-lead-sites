@@ -76,7 +76,8 @@
 - Surprises or risks: two earlier key values were rejected by Resend ("API key is invalid"); the route used to return a bare 500 with no log, which hid this. `vercel env add` has no prompt in a non-interactive shell; pipe the value on stdin.
 - Pending owner: confirm test email arrived (check spam); two test calls; older items (GBP, Bing PIN, Foursquare, reviews section).
 - Owner confirmed the test lead arrived in the Hanford Gmail (2026-12-08).
-- Next step: owner test calls (accept with 1; one to voicemail) and voicemail email check; then request indexing for key Hanford URLs in GSC.
+- Owner confirmed both test calls (accept with 1, and voicemail) and the voicemail email (2026-12-08). The DialBridged voicemail logic is now proven on a real call.
+- Next step: request indexing for key Hanford URLs in GSC once the sitemap is processed; remaining owner items (GBP, Bing PIN, Foursquare, reviews section, Merced call tracking).
 
 ### 2026-12-07 (Hanford call whisper + voicemail) — Claude Code
 
