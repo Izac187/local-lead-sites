@@ -21,7 +21,7 @@ export const metadata: Metadata = {
   },
   robots: { index: true, follow: true },
   verification: {
-    google: siteConfig.googleVerification,
+    google: siteConfig.googleVerification || undefined,
   },
 };
 

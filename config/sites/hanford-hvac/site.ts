@@ -3,7 +3,7 @@ import type { SiteConfig } from "@/lib/siteConfig.types";
 // Design system: config/sites/hanford-hvac/DESIGN.md ("Pool at Dusk").
 // theme tokens below are injected as CSS custom properties by app/layout.tsx.
 //
-// TODO(owner-input): domain, phone, phoneHref, email, googleVerification are
+// TODO(owner-input): phone, phoneHref, email are
 // PLACEHOLDERS. Confirm real values with the owner before launch (see Task 23).
 
 const hanfordHvacConfig = {
@@ -206,7 +206,7 @@ const hanfordHvacConfig = {
   },
 
   metaSuffix: "Licensed HVAC Contractor",
-  googleVerification: "TODO_OWNER_INPUT", // TODO(owner-input): set after GSC verify
+  googleVerification: "", // verified via DNS TXT (GSC domain property), no meta tag needed
 
   nicheLower: "HVAC",
   licenseClass: "C-20",

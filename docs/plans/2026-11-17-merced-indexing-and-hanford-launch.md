@@ -67,6 +67,13 @@
 
 ## Handoff
 
+### 2026-12-07 (night) — Claude Code (Hanford GSC)
+
+- Completed: `sc-domain:hanfordhvac.com` added to Search Console, verified by owner via DNS TXT on Vercel DNS; sitemap https://hanfordhvac.com/sitemap.xml submitted (pending processing). Hanford `googleVerification` set to "" and layout omits the meta tag when empty (the live site was rendering the TODO placeholder).
+- Validation: tsc, lint, vitest, Hanford build; live check in session reply.
+- Pending owner: RESEND_API_KEY on hanford-hvac-pros; Hanford Gmail + Google Voice number.
+- Next step: with those, set LEAD_EMAIL, replace placeholder phone/email in site.ts, send a Hanford test lead; then request indexing for key Hanford URLs.
+
 ### 2026-12-07 (evening) — Claude Code (shared sender live)
 
 - Completed: Resend DNS (DKIM, 2 SPF CNAMEs, DMARC) added to apexvalleyleads.com on Vercel DNS; owner verified the domain in Resend. `LEAD_FROM_EMAIL=leads@apexvalleyleads.com` set on merced-roofing-pros and hanford-hvac-pros (production); both redeployed.
