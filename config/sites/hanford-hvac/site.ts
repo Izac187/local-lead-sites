@@ -3,8 +3,7 @@ import type { SiteConfig } from "@/lib/siteConfig.types";
 // Design system: config/sites/hanford-hvac/DESIGN.md ("Pool at Dusk").
 // theme tokens below are injected as CSS custom properties by app/layout.tsx.
 //
-// TODO(owner-input): email is a PLACEHOLDER. Confirm the real value with the
-// owner before launch (see Task 23). Phone is a Twilio number (set 2026-12-07).
+// Phone is a Twilio number; email is the site's own Gmail (both set 2026-12-07).
 
 const hanfordHvacConfig = {
   niche: "HVAC",
@@ -19,7 +18,7 @@ const hanfordHvacConfig = {
     "Licensed and insured HVAC contractors serving Hanford, CA. AC installation, repair, furnace and heating, ductwork, and maintenance. Free estimates, same-day service.",
   phone: "(559) 796-1710",
   phoneHref: "tel:+15597961710",
-  email: "info@hanfordhvac.com", // TODO(owner-input)
+  email: "hanfordhvacpros@gmail.com",
   domain: "hanfordhvac.com",
 
   address: {
