@@ -44,7 +44,7 @@
 - [x] Hanford phone: Twilio (559) 796-1710, bought 2026-12-07, forwards to owner cell (Google Voice refused a second number on the same phone).
 - [x] Hanford lead email: hanfordhvacpros@gmail.com (set 2026-12-08).
 - [x] Hanford public URL: https://hanford-hvac-pros.vercel.app (the project's main alias is exempt from Vercel Authentication; the team-suffixed URL is still gated, which is fine). Owner turned Authentication off on the Merced project by mistake; harmless.
-- [ ] Add RESEND_API_KEY + LEAD_EMAIL to hanford-hvac-pros (copy from Merced or new Resend domain).
+- [x] RESEND_API_KEY + LEAD_EMAIL on hanford-hvac-pros (set 2026-12-08, sender apexvalleyleads.com).
 - [ ] Add call tracking so phone leads are counted. Hanford: Twilio call logs now cover this; Merced still open.
 
 ## Acceptance criteria
