@@ -206,7 +206,7 @@ export default function Home() {
             <span className="eyebrow-text">Common Questions</span>
           </div>
           <h2 className="font-display text-balance" style={{ fontSize: "var(--display-lg)", color: "var(--text)", marginBottom: 40 }}>
-            What Homeowners Ask
+            {siteConfig.pages.home.faqHeading ?? "What Homeowners Ask"}
           </h2>
           <FAQSection />
         </div>

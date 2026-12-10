@@ -66,7 +66,7 @@ export default function SplitHero() {
                   <br />
                 </Fragment>
               ))}
-              <span style={{ color: "var(--ember)" }}>{siteConfig.hero.emberLine}</span>
+              <span style={{ color: bullet }}>{siteConfig.hero.emberLine}</span>
             </h1>
 
             <p

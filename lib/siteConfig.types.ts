@@ -14,7 +14,7 @@ export type HeroVariant = "dark-split" | "light-panel";
 
 export interface SiteTheme {
   /** Key into lib/fonts.ts; each site loads its own next/font families. */
-  fonts: "merced" | "hanford-hvac";
+  fonts: "merced" | "hanford-hvac" | "hanford-welding";
   colors: {
     bg: string; surface: string; dark: string; darkMid: string;
     accent: string; accentHover: string;
@@ -161,6 +161,8 @@ export interface SiteConfig {
       alertStrip?: { label?: string; text: string; linkLabel: string };
       /** Small label shown above each service card's responseFact (Hanford). */
       responseFactLabel?: string;
+      /** Home FAQ heading. Defaults to "What Homeowners Ask". */
+      faqHeading?: string;
       trustBar: { label: string; sub: string }[];
       servicesHeading: string;
       estimatorHeading: string;

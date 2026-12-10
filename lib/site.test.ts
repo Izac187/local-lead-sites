@@ -20,4 +20,8 @@ describe("resolveSiteSlug", () => {
     process.env.NEXT_PUBLIC_SITE = "hanford-hvac";
     expect(resolveSiteSlug()).toBe("hanford-hvac");
   });
+  it("returns the welding slug", () => {
+    process.env.NEXT_PUBLIC_SITE = "hanford-welding";
+    expect(resolveSiteSlug()).toBe("hanford-welding");
+  });
 });

@@ -72,7 +72,7 @@ Update this file at the end of each session alongside `/context-save`.
 - [ ] Madera Plumbing
 - [ ] Tulare Tree Service
 - [ ] Madera Fence
-- [ ] Hanford Welding
+- [ ] Hanford Welding — built locally 2026-12-10 (`config/sites/hanford-welding`), not deployed. Open: owner review, domain, Vercel project, phone, lead inbox. Plan: docs/plans/2026-12-10-hanford-welding-site.md
 - [ ] BrightLocal location added per site
 
 ---
@@ -97,6 +97,7 @@ Update this file at the end of each session alongside `/context-save`.
 | 2026-11-18 | Hanford design system (Pool at Dusk) + per-site theme tokens wired; Merced visually unchanged. `config/sites/hanford-hvac/DESIGN.md` |
 | 2026-11-17 | GSC diagnosis: 1/23 pages indexed, vercel.app duplicate ranking Jun–Oct. Sitemap resubmitted, *.vercel.app 308 → custom domain live, Hanford Vercel project created. Plan: docs/plans/2026-11-17-merced-indexing-and-hanford-launch.md |
 | 2026-12-07 → 08 | Hanford launch: hanfordhvac.com bought + connected, GSC verified + sitemap submitted, shared lead sender apexvalleyleads.com (`LEAD_FROM_EMAIL`, also fixed Merced lead email), Twilio number (559) 796-1710 with `/api/voice` whisper + voicemail, lead inbox hanfordhvacpros@gmail.com. Owner confirmed test lead, both test calls and voicemail email |
+| 2026-12-10 | Hanford Welding Pros site bundle (ag-led mobile welding): config, 6 services, 6 cities, 4 posts, estimator, "Heat Tint" design. Local build only; placeholders for phone and email. Owner removed all same-day and next-day promises; only the 30-minute callback remains. Committed locally, not pushed |
 | 2026-12-10 | Weekly lead-sites report (marketing loop step 1): `scripts/weekly-report.mjs` + `scripts/report/`, launchd job `com.ias.lead-sites-report` installed and first run verified. Read-only. Form leads not measured until a full-access Resend key exists. Not committed (git blocked by Xcode license). Plan: docs/plans/2026-12-10-weekly-scorecard-report.md |
 | 2026-12-11 | Content pipeline (marketing loop step 2): `scripts/content-pipeline.mjs` + `scripts/content/`, `lib/content.test.ts`, backlog topics. Drafts one change per live site and opens a pull request; never merges. Verified with `--dry-run` and `--no-pr`; first real run and launchd install wait for merge. Plan: `docs/plans/2026-12-11-content-pipeline.md` |
 | 2026-12-11 | Health watchdog (marketing loop step 3): `scripts/watchdog.mjs` + `scripts/watchdog/`, token-guarded `/api/health` (`lib/health.ts`), indexed-pages line in the weekly report. Read-only; pushes on change only. Plan: `docs/plans/2026-12-11-health-watchdog.md` |
