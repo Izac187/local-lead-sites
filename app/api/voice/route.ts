@@ -1,15 +1,17 @@
 import { NextRequest, NextResponse } from "next/server";
 import { Resend } from "resend";
 import { siteConfig } from "@/lib/config";
-import { isValidTwilioRequest, voiceTwiml } from "@/lib/voice";
+import { fetchRecording, isValidTwilioRequest, voiceTwiml } from "@/lib/voice";
 
-/** Email the owner a link to a new voicemail. Skipped (logged) when Resend is not configured. */
-async function sendVoicemailEmail(params: Record<string, string>): Promise<void> {
+/** Email the owner a new voicemail as an mp3 attachment. Skipped (logged) when Resend is not configured. */
+async function sendVoicemailEmail(params: Record<string, string>, authToken: string): Promise<void> {
   const apiKey = process.env.RESEND_API_KEY;
   if (!apiKey) {
     console.warn("Voicemail received but RESEND_API_KEY is not set:", params.RecordingSid);
     return;
   }
+  const audio = await fetchRecording(params.RecordingUrl, params.AccountSid, authToken);
+  if (!audio) console.error("Voicemail audio could not be downloaded:", params.RecordingSid);
   const { error } = await new Resend(apiKey).emails.send({
     from: `${siteConfig.siteName} <${process.env.LEAD_FROM_EMAIL ?? `noreply@${siteConfig.domain}`}>`,
     to: [process.env.LEAD_EMAIL ?? siteConfig.email],
@@ -17,10 +19,13 @@ async function sendVoicemailEmail(params: Record<string, string>): Promise<void>
     text: [
       `Caller: ${params.From ?? "unknown"}`,
       `Length: ${params.RecordingDuration ?? "?"} seconds`,
-      `Listen: ${params.RecordingUrl}.mp3`,
+      audio
+        ? `Recording attached.`
+        : `The recording could not be attached. It is in the Twilio console: ${params.RecordingSid}`,
       ``,
       `Site: ${siteConfig.domain}`,
     ].join("\n"),
+    attachments: audio ? [{ filename: "voicemail.mp3", content: audio }] : undefined,
   });
   if (error) console.error("Voicemail email error:", error);
 }
@@ -48,7 +53,7 @@ export async function POST(req: NextRequest) {
   const twiml = voiceTwiml(step, params, { siteName: siteConfig.siteName, forwardTo, baseUrl });
   if (!twiml) return new NextResponse("Unknown step", { status: 400 });
 
-  if (step === "recorded" && params.RecordingUrl) await sendVoicemailEmail(params);
+  if (step === "recorded" && params.RecordingUrl) await sendVoicemailEmail(params, authToken);
 
   return new NextResponse(twiml, { headers: { "Content-Type": "text/xml" } });
 }

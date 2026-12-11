@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { isValidTwilioRequest, twilioSignature, voiceTwiml } from "./voice";
+import { fetchRecording, isValidTwilioRequest, twilioSignature, voiceTwiml } from "./voice";
 
 const cfg = {
   siteName: "Hanford HVAC Pros",
@@ -70,5 +70,43 @@ describe("voiceTwiml", () => {
 
   it("returns null for an unknown step", () => {
     expect(voiceTwiml("nope", {}, cfg)).toBeNull();
+  });
+});
+
+describe("fetchRecording", () => {
+  const url = "https://api.twilio.com/2010-04-01/Accounts/AC1/Recordings/RE1";
+  const ok = () => new Response(new Uint8Array([1, 2, 3]), { status: 200 });
+
+  it("downloads the mp3 with the account's basic auth", async () => {
+    const calls: [string, RequestInit | undefined][] = [];
+    const audio = await fetchRecording(url, "AC1", "token", async (u, init) => {
+      calls.push([String(u), init]);
+      return ok();
+    });
+    expect(audio).toEqual(Buffer.from([1, 2, 3]));
+    expect(calls[0][0]).toBe(url + ".mp3");
+    expect((calls[0][1]!.headers as Record<string, string>).Authorization).toBe(
+      "Basic " + Buffer.from("AC1:token").toString("base64")
+    );
+  });
+
+  it("retries while the recording is not ready yet", async () => {
+    let n = 0;
+    const audio = await fetchRecording(
+      url,
+      "AC1",
+      "token",
+      async () => (++n < 3 ? new Response("", { status: 404 }) : ok()),
+      0
+    );
+    expect(n).toBe(3);
+    expect(audio).toEqual(Buffer.from([1, 2, 3]));
+  });
+
+  it("returns null when the recording never becomes available or the fetch throws", async () => {
+    expect(await fetchRecording(url, "AC1", "token", async () => new Response("", { status: 404 }), 0)).toBeNull();
+    expect(
+      await fetchRecording(url, "AC1", "token", async () => { throw new Error("network"); }, 0)
+    ).toBeNull();
   });
 });

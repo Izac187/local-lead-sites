@@ -30,6 +30,31 @@ export function isValidTwilioRequest(
   return expected.length === given.length && timingSafeEqual(expected, given);
 }
 
+/**
+ * Download a voicemail mp3 from Twilio. Recording URLs need the account's login, so the
+ * owner cannot open them from an email; the route attaches the audio instead.
+ * Twilio can call the webhook before the file is ready, hence the retries. Null on failure.
+ */
+export async function fetchRecording(
+  recordingUrl: string,
+  accountSid: string,
+  authToken: string,
+  fetchImpl: typeof fetch = fetch,
+  retryDelayMs = 1000
+): Promise<Buffer | null> {
+  const headers = { Authorization: "Basic " + Buffer.from(`${accountSid}:${authToken}`).toString("base64") };
+  for (let attempt = 0; attempt < 3; attempt++) {
+    if (attempt > 0) await new Promise((resolve) => setTimeout(resolve, retryDelayMs));
+    try {
+      const res = await fetchImpl(`${recordingUrl}.mp3`, { headers });
+      if (res.ok) return Buffer.from(await res.arrayBuffer());
+    } catch {
+      // try again
+    }
+  }
+  return null;
+}
+
 const xml = (body: string) => `<?xml version="1.0" encoding="UTF-8"?><Response>${body}</Response>`;
 
 /**
