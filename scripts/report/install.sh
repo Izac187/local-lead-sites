@@ -1,11 +1,14 @@
 #!/usr/bin/env bash
 # Installs the weekly lead-sites report as a launchd job (Mondays 07:00).
+# The job runs from its own clone of origin/main at ~/.lead-sites/repo, so the branch
+# checked out in your working copy never affects it.
 # Idempotent. Remove with: scripts/report/install.sh --uninstall
 set -euo pipefail
 
 LABEL="com.ias.lead-sites-report"
 REPO="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
 DIR="$HOME/.lead-sites-report"
+CLONE="$HOME/.lead-sites/repo"
 PLIST="$HOME/Library/LaunchAgents/$LABEL.plist"
 
 launchctl bootout "gui/$(id -u)/$LABEL" 2>/dev/null || true
@@ -16,9 +19,12 @@ if [[ "${1:-}" == "--uninstall" ]]; then
 fi
 
 mkdir -p "$DIR"
+[[ -d "$CLONE/.git" ]] || git clone -q "$(git -C "$REPO" remote get-url origin)" "$CLONE"
+git -C "$CLONE" pull -q --ff-only
+[[ -f "$CLONE/scripts/weekly-report.mjs" ]] || { echo "origin/main has no scripts/weekly-report.mjs yet; merge it first"; exit 1; }
 cat > "$DIR/run.sh" <<EOF
 #!/usr/bin/env bash
-cd "$REPO" && echo "--- \$(date)" && exec node scripts/weekly-report.mjs
+cd "$CLONE" && echo "--- \$(date)" && git pull -q --ff-only && exec node scripts/weekly-report.mjs
 EOF
 chmod +x "$DIR/run.sh"
 

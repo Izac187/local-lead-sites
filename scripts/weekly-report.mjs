@@ -8,6 +8,7 @@
  * Usage:
  *   node scripts/weekly-report.mjs             write the vault note and push
  *   node scripts/weekly-report.mjs --dry-run   print the note and push line only
+ *   node scripts/weekly-report.mjs --json      print the analysed report as JSON only (read by content-pipeline.mjs)
  *
  * Reads (all on this Mac, none committed):
  *   Search Console login   ~/Documents/gsc_client_secrets.json + ~/.gsc-mcp/oauth-token.json
@@ -39,11 +40,12 @@ import { REPORT_SITES } from "./report/sites.mjs";
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const HOME = os.homedir();
 const DRY_RUN = process.argv.includes("--dry-run");
+const JSON_ONLY = process.argv.includes("--json");
 const VAULT = process.env.MC_VAULT ?? path.join(HOME, "Library/Mobile Documents/iCloud~md~obsidian/Documents/IAS Vault");
 const ENV_FILES = [path.join(HOME, ".twilio-hanford.env"), path.join(ROOT, ".env.local")];
 
 const envs = ENV_FILES.filter((f) => fs.existsSync(f)).map((f) => parseEnv(fs.readFileSync(f, "utf8")));
-const sites = Object.values(REPORT_SITES);
+const sites = Object.entries(REPORT_SITES).map(([slug, site]) => ({ slug, ...site }));
 const date = new Date().toLocaleDateString("en-CA"); // local YYYY-MM-DD
 const periods = makePeriods(new Date(date));
 
@@ -77,7 +79,7 @@ async function callLeads(number) {
 
 // ── One site ────────────────────────────────────────────────────────────────
 async function siteReport(site, token, forms) {
-  if (!site.property) return { name: site.name, status: "not-live" };
+  if (!site.property) return { slug: site.slug, name: site.name, status: "not-live" };
   try {
     const [data, sitemapXml, calls] = await Promise.all([
       fetchSiteData(await token, site.property, periods),
@@ -85,6 +87,7 @@ async function siteReport(site, token, forms) {
       callLeads(site.twilioNumber),
     ]);
     return {
+      slug: site.slug,
       name: site.name,
       status: "ok",
       scorecard: scorecard(data.totals.current, data.totals.previous),
@@ -102,7 +105,7 @@ async function siteReport(site, token, forms) {
     };
   } catch (err) {
     console.error(`${site.name} failed:`, err.message);
-    return { name: site.name, status: "error", error: err.message };
+    return { slug: site.slug, name: site.name, status: "error", error: err.message };
   }
 }
 
@@ -114,7 +117,9 @@ const report = { date, periods, sites: await Promise.all(sites.map((s) => siteRe
 const note = renderReport(report);
 const push = pushBody(report);
 
-if (DRY_RUN) {
+if (JSON_ONLY) {
+  console.log(JSON.stringify(report));
+} else if (DRY_RUN) {
   console.log(note);
   console.log("PUSH:", push);
 } else {
