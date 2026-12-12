@@ -207,6 +207,79 @@ const hvacBlog: BlogPost[] = [
     ],
     relatedPosts: ["signs-your-ac-is-failing-hanford", "seer2-explained-central-valley"],
   },
+  {
+    slug: "ac-repair-cost-hanford",
+    title: "What AC Repair Costs in Hanford: Prices by Common Failure",
+    metaTitle: "AC Repair Cost in Hanford, CA | Hanford HVAC Pros",
+    metaDescription:
+      "AC repair in Hanford runs $150–$450 for a capacitor or contactor and $400–$1,500 for a fan motor or refrigerant work. See prices by failure.",
+    publishDate: "2026-12-11",
+    category: "cost",
+    excerpt:
+      "Most AC repairs in Hanford cost $150–$1,500. Here is what each common failure costs, from a $150 capacitor to the compressor, where an older system is worth pricing against a replacement.",
+    readingMinutes: 6,
+    keyTakeaways: [
+      "A failed capacitor or contactor costs $150–$450 to fix in Hanford.",
+      "A fan motor or refrigerant recharge runs $400–$1,500.",
+      "Recharging without fixing the leak means paying for refrigerant again.",
+      "A compressor failure on a 12+ year-old system is the time to price a replacement too.",
+    ],
+    body: `
+<p>Most AC repairs in Hanford cost <strong>$150–$1,500</strong>. A failed capacitor or contactor sits at the low end, at <strong>$150–$450</strong>. A fan motor or a refrigerant recharge runs <strong>$400–$1,500</strong>. A failed compressor is a different decision. On an older system, it is usually the point where you compare the repair price with a new system at $6,000–$12,000.</p>
+
+<h2>AC Repair Prices by Common Failure</h2>
+<p>These are the five failures behind most no-cooling calls. The ranges are for parts and labor on a typical Hanford home.</p>
+<ul>
+  <li><strong>Capacitor: $150–$450.</strong> The capacitor gives the compressor and the outdoor fan the jolt they need to start. When it fails, the outdoor unit often hums but does not start, or the fan sits still while the unit tries to run. It is one of the most common summer repairs and is usually done in a single visit.</li>
+  <li><strong>Contactor: $150–$450.</strong> The contactor is the switch that turns the outdoor unit on when the thermostat calls for cooling. When its contacts wear out, the outdoor unit may not start at all, so the indoor fan blows room-temperature air. A stuck contactor can also keep the outdoor unit running after the thermostat is satisfied.</li>
+  <li><strong>Outdoor fan motor: $400–$1,500.</strong> The fan pulls air across the condenser coil so the system can shed the heat it took out of your house. If the fan stops, that heat has nowhere to go and the compressor works much harder. Where the price lands depends on the motor type and how hard it is to reach.</li>
+  <li><strong>Refrigerant leak: $400–$1,500 for the recharge, plus the leak repair.</strong> Low refrigerant shows up as warm air at the vents, ice on the indoor coil or the copper line, and a system that runs and runs. The recharge itself falls in the $400–$1,500 range. Finding and fixing the leak is priced on its own, because it depends on where the leak is. Ask for both numbers in writing before work starts.</li>
+  <li><strong>Compressor: get a written quote, and price a replacement next to it.</strong> The compressor is the most expensive part of the system. There is no simple range for it, because the price depends on the make, the size and the refrigerant your system uses. Ask for the full installed price, then compare it with the cost of a new system before you decide.</li>
+</ul>
+
+<h2>When a Repair Stops Making Sense</h2>
+<p>The rule of thumb is simple. If your system is under 10 years old and the repair is a few hundred dollars, repair it. If the system is 12 years old or more and the compressor or coil has failed, a replacement often costs less over time once you count the lower power bills of a new unit. A 12+ year-old system that needs its second repair in a year is also a sign it is near the end. Our guide to <a href="/blog/cost-of-ac-installation-hanford-ca-2026">AC installation costs in Hanford</a> breaks down what a new system would cost.</p>
+<p>A good technician will give you both numbers, the repair and the replacement, so you can choose with the full picture in front of you.</p>
+
+<h2>Why Hanford Heat Shows Up on the Repair Bill</h2>
+<p>Hanford summers hold above 100°F for weeks, and air conditioners here run almost nonstop for months. That load wears compressors early. Dust from the farmland around town packs condenser coils faster than manufacturer maintenance schedules assume. A packed coil makes the whole outdoor unit run hotter and longer, which is hard on the capacitor, the contactor and the fan motor too.</p>
+<p>Older homes near Courthouse Square often have aging systems on undersized ductwork, which adds to the strain. If your bills climb every summer while the house feels no cooler, the problem may be bigger than one failed part.</p>
+
+<h2>What Changes the Price</h2>
+<ul>
+  <li><strong>The part itself:</strong> brand and model decide what a replacement part costs.</li>
+  <li><strong>Access:</strong> a fan motor or coil that is hard to reach takes more labor.</li>
+  <li><strong>Timing:</strong> a no-cooling call during a heat wave does not have to cost more. Emergency repairs during business hours (Mon–Sat, 7am–8pm) are priced at standard repair rates, and you get the price before work starts.</li>
+  <li><strong>What else is worn:</strong> a technician who finds a weak capacitor next to a burned contactor may price both. Ask which repairs are needed now and which can wait.</li>
+</ul>
+
+<h2>How to Keep the Repair Bill Down</h2>
+<ol>
+  <li><strong>Check the simple things first.</strong> Make sure the thermostat is set to cool and the filter is clean. A clogged filter causes weak airflow on its own.</li>
+  <li><strong>Get the price in writing before any work starts.</strong> The estimate should name the failed part and the total cost.</li>
+  <li><strong>Do not pay for the same refrigerant twice.</strong> Refrigerant is not used up like fuel. If the system is low, it has a leak. Fix the leak, not just the level.</li>
+  <li><strong>Book a spring tune-up.</strong> At $120–$350 per visit, a <a href="/services/hvac-maintenance">tune-up</a> includes a capacitor and contactor test, so a weak part gets replaced in April instead of failing in July. Our <a href="/blog/ac-maintenance-checklist-central-valley">maintenance checklist</a> covers what you can do yourself between visits.</li>
+</ol>
+
+<h2>Get a Number for Your System</h2>
+<p>For a rough range on your home, try the <a href="/calculator">HVAC cost calculator</a>. For details on common repairs, see the <a href="/services/ac-repair">AC repair page</a> or the <a href="/locations/hanford">Hanford service area page</a>. To talk to a licensed technician about your system, <a href="/contact">request a free estimate</a>. You will get a call back within 30 minutes during business hours (Mon–Sat, 7am–8pm).</p>
+`,
+    faqs: [
+      {
+        q: "Is it worth replacing the capacitor on an old AC?",
+        a: "Usually yes. A capacitor costs $150–$450 to replace, far less than a new system. The exception is a system that is 12 years old or more and already on its second repair this year. In that case, get a replacement price as well before you decide.",
+      },
+      {
+        q: "Why does my AC need refrigerant every summer?",
+        a: "Because it is leaking. An AC does not use up refrigerant the way a car uses gas. A recharge runs $400–$1,500 in Hanford, so paying for one every year adds up fast. Ask for the leak to be found and fixed, with both prices in writing.",
+      },
+      {
+        q: "What does an emergency AC repair cost in Hanford?",
+        a: "Emergency AC repairs in Hanford run $150–$1,800, depending on the failed part. The price should be given before any work begins. Calls are handled Mon–Sat, 7am–8pm; after-hours requests get a call back first thing the next business day.",
+      },
+    ],
+    relatedPosts: ["signs-your-ac-is-failing-hanford", "cost-of-ac-installation-hanford-ca-2026"],
+  },
 ];
 
 export default hvacBlog;
