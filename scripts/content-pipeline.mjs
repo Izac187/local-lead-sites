@@ -107,8 +107,9 @@ function parseVerdict(text) {
 
 // ── Checks on a drafted worktree ────────────────────────────────────────────
 async function changedFiles(work) {
-  const status = await must("git", ["status", "--porcelain", "--untracked-files=all"], { cwd: work });
-  return status.split("\n").filter(Boolean).map((line) => line.slice(3));
+  const modified = await must("git", ["diff", "--name-only", "HEAD"], { cwd: work });
+  const added = await must("git", ["ls-files", "--others", "--exclude-standard"], { cwd: work });
+  return [...modified.split("\n"), ...added.split("\n")].filter(Boolean);
 }
 
 /** Test, lint and build the site. Returns failure descriptions for the writer (empty = ok). */

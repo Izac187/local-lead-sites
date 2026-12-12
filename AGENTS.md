@@ -74,11 +74,21 @@ gstack 1.109 (2026-12-08) renamed /ship to /gstack-ship and /verify to /build-ch
 ## Weekly report (read-only)
 
 - `node scripts/weekly-report.mjs --dry-run` prints the report; without the flag it writes `Reports/Lead Sites <date>.md` to the Obsidian vault and pushes to the Mission Control ntfy topic. It never changes a site.
+- `--json` prints the analysed report as JSON; the content pipeline reads it.
 - Scheduled by launchd `com.ias.lead-sites-report` (Mondays 07:00). Install or remove with `scripts/report/install.sh [--uninstall]`. Log: `~/.lead-sites-report/report.log`.
 - New site: add it to `scripts/report/sites.mjs` (a test fails until you do). Domain properties use the `sc-domain:` form.
 - Search Console access reuses the connector's saved login (`~/.gsc-mcp/oauth-token.json`). It lapses every 7 days while the Google OAuth app is in testing mode; the report then says "Search Console login expired".
 - Form leads need a full-access Resend key as `RESEND_REPORT_API_KEY` in `~/.twilio-hanford.env`; the sites' `RESEND_API_KEY` is send-only. Calls come from the Twilio call log.
 - Tests for the report live beside the code as `scripts/report/*.test.mjs` and run with `npm test`.
+
+## Content pipeline (opens pull requests, never merges)
+
+- `node scripts/content-pipeline.mjs --dry-run` prints this week's one brief per live site. `--no-pr` drafts and checks in `~/.lead-sites/work/<site>-<date>` and opens nothing. Without flags it opens one pull request per site (label `content`) and pushes the link. `--site <slug>` limits it to one site.
+- Brief order (`scripts/content/briefs.mjs`): refresh the page behind the biggest query at position 5–20, else a new post for a buried question, else the next topic in `content/topics/<slug>.json`. History is the site's `content`-labelled pull requests: merged or closed topics are not proposed again, and an open one blocks a new draft for that site.
+- The writer and reviewer are headless Claude Code runs with file and web tools only (`scripts/content/exec.mjs`). The script does all git and GitHub work.
+- A draft may only change the site's `contentFiles` in `scripts/report/sites.mjs`; anything else fails the run. Writing rules for drafts and for hand edits: `scripts/content/rules.md`.
+- `lib/content.test.ts` checks every site's posts (slugs, dates, meta lengths, internal links, unsupported claims). Posts dated 2026-12-11 or later must also have 600+ words and 3+ FAQs. A new site must be added to its `BUNDLES` map.
+- Schedule: `scripts/content/install.sh [--uninstall]` installs launchd `com.ias.lead-sites-content` (Mondays 07:30). Both scheduled jobs run from a clone of `origin/main` at `~/.lead-sites/repo`, so only merged code runs. Log: `~/.lead-sites/content.log`.
 
 ## Durable context protocol
 
