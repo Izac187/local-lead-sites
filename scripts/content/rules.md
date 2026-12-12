@@ -28,6 +28,7 @@ customers to quote.
   housing stock, where those are true and sourced or already in the site's files.
 - Plain words and short sentences. No filler ("look no further", "got you covered",
   "in today's world", "when it comes to"), no exclamation marks, no emoji.
+- Page titles (meta titles) at most 60 characters; meta descriptions 130 to 155.
 - Use the town name where it reads naturally. Do not repeat a keyword to rank.
 - Do not repeat what another page on the site already says; link to that page instead.
 - Link to the pages that help the reader act: the calculator (`/calculator`), the

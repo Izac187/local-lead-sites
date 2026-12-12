@@ -1,6 +1,6 @@
 # Plan: Weekly content pipeline with pull-request approval (marketing loop, step 2)
 
-- Status: proposed
+- Status: in-progress
 - Owner: Isaac Salinas
 - Created: 2026-12-11
 - Updated: 2026-12-11
@@ -69,53 +69,53 @@ Phase 0: prerequisites
 
 - [ ] Commit step 1 (report scripts, tests, plan) and merge it to `main`. `git` works
       again on this Mac as of 2026-12-11. Owner asks for the commit.
-- [ ] `scripts/report/install.sh`: run the scheduled jobs from a dedicated clone at
+- [x] `scripts/report/install.sh`: run the scheduled jobs from a dedicated clone at
       `~/.lead-sites/repo` that fast-forwards to `origin/main` before each run, instead
       of from the working checkout. Today the Monday report runs whatever branch
       `~/Documents/Roofing_Company` happens to be on.
 
 Phase A: guardrails (pure, tested first)
 
-- [ ] `lib/content.test.ts`: for every site bundle in `SITE_SLUGS`: slugs unique;
+- [x] `lib/content.test.ts`: for every site bundle in `SITE_SLUGS`: slugs unique;
       `relatedPosts` exist; internal links in post bodies resolve to a real route;
       `publishDate` is a valid date not in the future; meta title and description
       within length limits; at least 3 FAQs; minimum body length; none of the banned
       phrases. Limits are set so current content passes; anything current content
       fails is listed in the Handoff, not silently loosened.
-- [ ] `scripts/content/paths.mjs` + `paths.test.mjs`: `allowedPaths(slug)` and
+- [x] `scripts/content/paths.mjs` + `paths.test.mjs`: `allowedPaths(slug)` and
       `checkDiff(changedFiles, slug)`; a file outside the list is an error.
-- [ ] `scripts/content/briefs.mjs` + `briefs.test.mjs`: `pickBrief(siteReport, pages,
+- [x] `scripts/content/briefs.mjs` + `briefs.test.mjs`: `pickBrief(siteReport, pages,
       history, backlog)` returns one brief or none. Order: (1) refresh for the
       highest-impression query at position 5–20; (2) new post for the highest-impression
       buried query that no existing post targets; (3) next backlog topic. Skips any
       query or topic already in `history` (merged, open or closed pull requests).
       Brand queries (the site's own name) are never picked.
-- [ ] `content/topics/<slug>.json` for `merced` and `hanford-hvac`: about ten backlog
+- [x] `content/topics/<slug>.json` for `merced` and `hanford-hvac`: about ten backlog
       topics each (working title, target query, one-line angle). Drafted during the
       build and approved by the owner in that pull request.
-- [ ] `scripts/weekly-report.mjs`: also write the analysed report as
+- [x] `scripts/weekly-report.mjs`: also write the analysed report as
       `~/.lead-sites-report/latest.json` so the pipeline reads the same numbers the
       note shows. No change to the note or the push.
 
 Phase B: drafting
 
-- [ ] Spike first: run `claude -p` headless in a scratch worktree with file tools and
+- [x] Spike first: run `claude -p` headless in a scratch worktree with file tools and
       web search only, and confirm it can edit a file while the Mac's hooks (GateGuard
       and the rest) do not block it. Record the working flags in Decisions.
-- [ ] `scripts/content/rules.md`: the writing rules both agents get (the fact rules
+- [x] `scripts/content/rules.md`: the writing rules both agents get (the fact rules
       above, answer-first structure, link to the calculator and the matching service
       and city pages, plain words, no filler).
-- [ ] `scripts/content/writer.md`, `scripts/content/reviewer.md`: prompts. The writer
+- [x] `scripts/content/writer.md`, `scripts/content/reviewer.md`: prompts. The writer
       gets the brief, the site's content files and the rules, and must return its
       sources. The reviewer gets the diff and the rules, edits nothing, and returns
       pass or a list of problems (unsupported claims, repeated content, wrong intent).
-- [ ] `scripts/content/agent.mjs`: start the CLI in a worktree with a prompt, a tool
+- [x] `scripts/content/agent.mjs`: start the CLI in a worktree with a prompt, a tool
       allow-list and a time limit; return its final message.
-- [ ] `scripts/content/github.mjs`: history from `gh pr list --label content --state all`
+- [x] `scripts/content/github.mjs`: history from `gh pr list --label content --state all`
       (brief key carried in the branch name `content/<site>/<date>-<key>`); push the
       branch; open the pull request with the brief, the numbers behind it, sources and
       the reviewer's remaining notes.
-- [ ] `scripts/content-pipeline.mjs`: entry point. Per live site: pick brief → new
+- [x] `scripts/content-pipeline.mjs`: entry point. Per live site: pick brief → new
       worktree from `origin/main` → writer → check diff paths → `npm test`, lint,
       build for that site → reviewer → one revision round if either failed → commit,
       push, open pull request → ntfy push with the link. Flags: `--dry-run` (print the
@@ -125,19 +125,19 @@ Phase B: drafting
 
 Phase C: schedule and docs
 
-- [ ] `scripts/content/install.sh`: launchd `com.ias.lead-sites-content`, Mondays 07:30
+- [x] `scripts/content/install.sh`: launchd `com.ias.lead-sites-content`, Mondays 07:30
       (report runs 07:00). Idempotent, `--uninstall` supported. Not loaded until the
       owner has seen one manual run end to end.
-- [ ] `AGENTS.md`: pipeline commands, the allowed-paths rule, where logs live.
-- [ ] `IMPLEMENTATION.md`: session log row.
-- [ ] Obsidian vault wiki: page for the pipeline, linked from the report page.
+- [x] `AGENTS.md`: pipeline commands, the allowed-paths rule, where logs live.
+- [x] `IMPLEMENTATION.md`: session log row.
+- [x] Obsidian vault wiki: page for the pipeline, linked from the report page.
 
 ## Acceptance criteria
 
-- [ ] `npm test` passes, including the content test over all three sites' existing content.
-- [ ] `node scripts/content-pipeline.mjs --dry-run` prints one brief for Merced taken
+- [x] `npm test` passes, including the content test over all three sites' existing content.
+- [x] `node scripts/content-pipeline.mjs --dry-run` prints one brief for Merced taken
       from the latest report and one backlog brief for Hanford HVAC, and changes nothing.
-- [ ] `--site merced --no-pr` leaves a worktree whose diff touches only Merced's allowed
+- [x] `--site merced --no-pr` leaves a worktree whose diff touches only Merced's allowed
       files and passes test, lint and build.
 - [ ] A diff that touches `app/` or another site's files is rejected (unit test, plus
       one manual run with a planted change).
@@ -176,8 +176,24 @@ Phase C: schedule and docs
 - **Refresh may touch service, city and site copy, not only the blog.** Merced's
   near-page-one queries land on the home and location pages, so a blog-only pipeline
   would miss most of what the report finds. Proposed; owner to confirm.
-- **Open:** cadence (one per site per week proposed). Backlog topics (owner approves
-  the seed lists in the build pull request).
+- **Approved by the owner 2026-12-11 ("Proceed"):** refresh may touch service, city and
+  site copy; one change per site per week.
+- **Report data comes from `weekly-report.mjs --json`**, run by the pipeline, instead
+  of a `latest.json` file. No stale file, and the pipeline does not depend on the
+  report job having run. If Search Console is unreachable it falls back to the backlog.
+- **Headless flags that work** (spike 2026-12-11): `claude -p --tools "Read,Edit,Write,
+  Glob,Grep,WebSearch,WebFetch" --permission-mode acceptEdits --setting-sources ""
+  --strict-mcp-config --disable-slash-commands --no-session-persistence
+  --output-format json`. No shell, no hooks, no MCP servers; about 8 seconds to start.
+- **Process helpers and the agent call share `scripts/content/exec.mjs`**; the GitHub
+  calls are inline in `content-pipeline.mjs`. The separate `agent.mjs` and `github.mjs`
+  in the task list were not needed. History parsing is `siteHistory` in `briefs.mjs`.
+- **New posts need a question-shaped query.** Buried head terms such as "roofers near
+  me" are answered by the home page, not a blog post, so the picker skips them.
+  Spanish queries and the site's own name are skipped too.
+- **Stricter bar by date.** Existing posts are 200-430 words, so the 600-word and
+  3-FAQ rules apply to posts dated 2026-12-11 or later.
+- **Open:** backlog topics in `content/topics/` (owner reviews them in the pull request).
 
 ## Risks
 
@@ -195,6 +211,38 @@ Complexity: medium to large. Phase A is small. Phase B carries the unknowns (hea
 agent behaviour), which is why it starts with a spike.
 
 ## Handoff
+
+### 2026-12-11 — Claude Code (build session)
+
+- Completed: Step 1 committed on `weekly-report` and opened as pull request #13. Step 2
+  built on `content-pipeline` (stacked on #13): content test, allowed-paths check,
+  brief picker, backlog lists, rules and prompts, `content-pipeline.mjs`, both
+  installers moved to a clone of `origin/main`, `AGENTS.md`, vault wiki page.
+- Validation: `npm test` 62 passed (10 files). `npm run lint` clean. `--dry-run` on live
+  data printed a refresh brief for Merced ("merced roofing", position 18.5) and a
+  backlog brief for Hanford HVAC. `--no-pr --base content-pipeline` drafted both: each
+  touched only its site's content file and passed test, lint and build; the reviewer
+  passed Merced and sent Hanford through one revision round, leaving one note.
+- Skipped: A real run that opens pull requests, and loading the launchd job. Drafts
+  branch from `origin/main`, which has neither the content test nor the pipeline until
+  #13 and this branch merge. The planted-change manual check; the path check is covered
+  by unit tests only. `scripts/report/install.sh` was not re-run, so Monday's report
+  still runs from `~/Documents/Roofing_Company`.
+- Surprises or risks:
+  - Existing Merced copy already claims "Licensed & Insured", "CA CSLB certified" and
+    "Local & Family-Owned" (`lib/config.data.ts`). The new rules forbid drafts from
+    adding such claims; whether the existing ones stay is the owner's call.
+  - Existing posts on both sites are short (200-430 words). Good refresh candidates.
+  - The first Merced draft lengthened the home meta title past 60 characters; a title
+    length rule was added to `rules.md` afterwards and has not been re-tested.
+  - Under launchd, `git pull`, `git push`, `gh` and `claude` all need the keychain
+    login. Untested until the job is installed.
+  - `hanford-welding` must be added to `scripts/report/sites.mjs` and to `BUNDLES` in
+    `lib/content.test.ts` when that branch lands; both tests fail until then.
+- Next step: Owner merges #13, then the step 2 pull request. Then run
+  `scripts/report/install.sh`, run `node scripts/content-pipeline.mjs` once by hand from
+  `~/.lead-sites/repo` to open the first two pull requests, check the remaining
+  acceptance boxes, and run `scripts/content/install.sh`.
 
 ### 2026-12-11 — Claude Code (planning session)
 
