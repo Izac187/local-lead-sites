@@ -71,6 +71,15 @@ gstack 1.109 (2026-12-08) renamed /ship to /gstack-ship and /verify to /build-ch
 - Multi-site rule: one repo, one Vercel project per site. New site = config/sites/<slug>/ + registry entry + Vercel project with NEXT_PUBLIC_SITE=<slug>.
 
 <!-- agent-handoff-protocol:v1 -->
+## Weekly report (read-only)
+
+- `node scripts/weekly-report.mjs --dry-run` prints the report; without the flag it writes `Reports/Lead Sites <date>.md` to the Obsidian vault and pushes to the Mission Control ntfy topic. It never changes a site.
+- Scheduled by launchd `com.ias.lead-sites-report` (Mondays 07:00). Install or remove with `scripts/report/install.sh [--uninstall]`. Log: `~/.lead-sites-report/report.log`.
+- New site: add it to `scripts/report/sites.mjs` (a test fails until you do). Domain properties use the `sc-domain:` form.
+- Search Console access reuses the connector's saved login (`~/.gsc-mcp/oauth-token.json`). It lapses every 7 days while the Google OAuth app is in testing mode; the report then says "Search Console login expired".
+- Form leads need a full-access Resend key as `RESEND_REPORT_API_KEY` in `~/.twilio-hanford.env`; the sites' `RESEND_API_KEY` is send-only. Calls come from the Twilio call log.
+- Tests for the report live beside the code as `scripts/report/*.test.mjs` and run with `npm test`.
+
 ## Durable context protocol
 
 - Treat chat transcripts and agent-specific memory as temporary. Put decisions, constraints, progress, and unresolved questions in repository files.
