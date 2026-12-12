@@ -77,6 +77,19 @@ async function callLeads(number) {
   }
 }
 
+// ── Watchdog state (optional): pages indexed and open problems per site ─────
+const WATCHDOG_STATE = path.join(HOME, ".lead-sites/watchdog-state.json");
+const watchdog = fs.existsSync(WATCHDOG_STATE) ? JSON.parse(fs.readFileSync(WATCHDOG_STATE, "utf8")) : null;
+
+function health(site) {
+  const counts = watchdog?.indexed?.[site.slug];
+  if (!counts) return undefined;
+  const problems = Object.entries(watchdog.checks ?? {})
+    .filter(([id, c]) => c.open && id.startsWith(`${site.slug}:`))
+    .map(([, c]) => `${c.label.replace(`${site.name}: `, "")}: ${c.detail}`);
+  return { indexed: counts.indexed, total: counts.total, problems };
+}
+
 // ── One site ────────────────────────────────────────────────────────────────
 async function siteReport(site, token, forms) {
   if (!site.property) return { slug: site.slug, name: site.name, status: "not-live" };
@@ -90,6 +103,7 @@ async function siteReport(site, token, forms) {
       slug: site.slug,
       name: site.name,
       status: "ok",
+      health: health(site),
       scorecard: scorecard(data.totals.current, data.totals.previous),
       leads: {
         forms: forms && { current: forms.current[site.name], previous: forms.previous[site.name] },

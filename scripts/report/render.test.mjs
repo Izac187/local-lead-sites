@@ -74,3 +74,17 @@ describe("pushBody", () => {
     );
   });
 });
+
+describe("watchdog health line", () => {
+  const withHealth = (health) => renderReport({ ...report, sites: [{ ...report.sites[0], health }] });
+
+  it("shows pages indexed and open problems under the site heading", () => {
+    const md = withHealth({ indexed: 16, total: 24, problems: ["lead delivery: email key is rejected"] });
+    expect(md).toContain("## Merced Roofing Pros\n\nIndexed: 16 of 24 sitemap pages. Open problems: lead delivery: email key is rejected.\n\n###");
+  });
+
+  it("says so when nothing is open, and stays out of the report when the watchdog has no data", () => {
+    expect(withHealth({ indexed: 24, total: 24, problems: [] })).toContain("Indexed: 24 of 24 sitemap pages. No open problems.");
+    expect(renderReport(report)).not.toContain("Indexed:");
+  });
+});

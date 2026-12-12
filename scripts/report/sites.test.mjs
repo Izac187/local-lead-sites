@@ -12,4 +12,13 @@ describe("report site map", () => {
       if (site.property) expect(site.sitemap).toMatch(/^https:\/\/.+\/sitemap\.xml$/);
     }
   });
+
+  it("gives every live site what the watchdog checks", () => {
+    for (const site of Object.values(REPORT_SITES)) {
+      if (!site.property) continue;
+      expect(site.vercelHost).toMatch(/\.vercel\.app$/);
+      expect(site.keyPages[0]).toBe("/");
+      expect(site.keyPages.length).toBeGreaterThanOrEqual(4);
+    }
+  });
 });
