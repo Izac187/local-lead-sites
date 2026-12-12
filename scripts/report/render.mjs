@@ -66,7 +66,14 @@ function siteSection(site) {
   const body = blocks.length
     ? blocks.map(([title, lines]) => `### ${title}\n\n${lines.join("\n")}`).join("\n\n")
     : "Nothing above the thresholds this period.";
-  return `## ${site.name}\n\n${body}`;
+  return `## ${site.name}\n\n${healthLine(site.health)}${body}`;
+}
+
+/** From the watchdog's state (scripts/watchdog.mjs); absent when it has not run. */
+function healthLine(health) {
+  if (!health) return "";
+  const problems = health.problems.length ? `Open problems: ${health.problems.join("; ")}.` : "No open problems.";
+  return `Indexed: ${health.indexed} of ${health.total} sitemap pages. ${problems}\n\n`;
 }
 
 const queryLine = (q) =>

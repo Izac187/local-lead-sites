@@ -4,6 +4,8 @@
 // twilioNumber: the site's tracked phone line, when calls go through Twilio.
 // contentFiles: the only files the content pipeline may edit for the site; the
 // first is the blog file.
+// vercelHost, keyPages: for the watchdog. The *.vercel.app host must redirect to the
+// real domain; the key pages (home, a service, a city, a post, the calculator) must load.
 export const REPORT_SITES = {
   merced: {
     name: "Merced Roofing Pros",
@@ -11,6 +13,8 @@ export const REPORT_SITES = {
     sitemap: "https://mercedroofingpro.com/sitemap.xml",
     twilioNumber: null,
     contentFiles: ["lib/blogPosts.data.ts", "lib/servicePages.data.ts", "lib/cities.data.ts", "lib/config.data.ts"],
+    vercelHost: "merced-roofing-pros.vercel.app",
+    keyPages: ["/", "/services/roof-repair", "/locations/merced", "/blog/cost-of-roof-replacement-merced-ca-2026", "/calculator"],
   },
   "hanford-hvac": {
     name: "Hanford HVAC Pros",
@@ -18,5 +22,7 @@ export const REPORT_SITES = {
     sitemap: "https://hanfordhvac.com/sitemap.xml",
     twilioNumber: "+15597961710",
     contentFiles: ["blog", "services", "cities", "site"].map((f) => `config/sites/hanford-hvac/${f}.ts`),
+    vercelHost: "hanford-hvac-pros.vercel.app",
+    keyPages: ["/", "/services/ac-repair", "/locations/hanford", "/blog/cost-of-ac-installation-hanford-ca-2026", "/calculator"],
   },
 };

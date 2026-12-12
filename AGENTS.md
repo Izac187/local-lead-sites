@@ -90,6 +90,17 @@ gstack 1.109 (2026-12-08) renamed /ship to /gstack-ship and /verify to /build-ch
 - `lib/content.test.ts` checks every site's posts (slugs, dates, meta lengths, internal links, unsupported claims). Posts dated 2026-12-11 or later must also have 600+ words and 3+ FAQs. A new site must be added to its `BUNDLES` map.
 - Schedule: `scripts/content/install.sh [--uninstall]` installs launchd `com.ias.lead-sites-content` (Mondays 07:30). Both scheduled jobs run from a clone of `origin/main` at `~/.lead-sites/repo`, so only merged code runs. Log: `~/.lead-sites/content.log`.
 
+## Health watchdog (read-only)
+
+- `node scripts/watchdog.mjs --dry-run --deep` prints every check for both live sites and writes nothing. Without `--dry-run` it updates `~/.lead-sites/watchdog-state.json` and pushes on changes only. `--site <slug>` limits it to one site.
+- Every run: key pages, sitemap, robots, `www` and `*.vercel.app` redirects, lead form endpoint, phone webhook, `/api/health`. Once a day (first run after 06:00, or `--deep`): indexing of every sitemap URL, Twilio number, domain expiry, latest production deployment, Search Console login, Monday jobs.
+- Alerts (`scripts/watchdog/state.mjs`): two failures in a row before a push, one push on recovery, one reminder a day while open. A check that could not run changes nothing. If the Mac is offline the run is skipped.
+- `/api/health` (`lib/health.ts`) returns flags only and answers 404 unless the caller sends `WATCHDOG_TOKEN` in `x-watchdog-token`. The token is a production env var on each site's Vercel project and in `~/.lead-sites/watchdog.env` on the owner's Mac. A new site project needs it too.
+- The lead form is probed with a malformed body (expects 400) and the voice webhook unsigned (expects 403), so no check creates a lead or a call.
+- New site: add `vercelHost` and `keyPages` in `scripts/report/sites.mjs` (a test fails until you do).
+- Schedule: `scripts/watchdog/install.sh [--uninstall]` installs launchd `com.ias.lead-sites-watchdog` (every 15 minutes, from the clone at `~/.lead-sites/repo`). Log: `~/.lead-sites/watchdog.log`.
+- The weekly report reads the state file and adds "Indexed: X of Y sitemap pages" and open problems per site.
+
 ## Durable context protocol
 
 - Treat chat transcripts and agent-specific memory as temporary. Put decisions, constraints, progress, and unresolved questions in repository files.
