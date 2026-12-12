@@ -238,7 +238,7 @@ const hvacBlog: BlogPost[] = [
 </ul>
 
 <h2>When a Repair Stops Making Sense</h2>
-<p>The rule of thumb is simple. If your system is under 10 years old and the repair is a few hundred dollars, repair it. If the system is 12 years old or more and the compressor or coil has failed, a replacement often costs less over time once you count the lower power bills of a new unit. A 12+ year-old system that needs its second repair in a year is also a sign it is near the end. Our guide to <a href="/blog/cost-of-ac-installation-hanford-ca-2026">AC installation costs in Hanford</a> breaks down what a new system would cost.</p>
+<p>The rule of thumb is simple. If your system is under 10 years old and the repair is a few hundred dollars, repair it. If the system is 12 years old or more and the compressor or coil has failed, a replacement often costs less over time once you count the lower power bills of a new unit. The same applies when repeated repairs no longer hold through the summer. Our guide to <a href="/blog/cost-of-ac-installation-hanford-ca-2026">AC installation costs in Hanford</a> breaks down what a new system would cost.</p>
 <p>A good technician will give you both numbers, the repair and the replacement, so you can choose with the full picture in front of you.</p>
 
 <h2>Why Hanford Heat Shows Up on the Repair Bill</h2>
@@ -267,7 +267,7 @@ const hvacBlog: BlogPost[] = [
     faqs: [
       {
         q: "Is it worth replacing the capacitor on an old AC?",
-        a: "Usually yes. A capacitor costs $150–$450 to replace, far less than a new system. The exception is a system that is 12 years old or more and already on its second repair this year. In that case, get a replacement price as well before you decide.",
+        a: "Usually yes. A capacitor costs $150–$450 to replace, far less than a new system. The exception is a system that is 12 years old or more where repeated repairs no longer hold through the summer. In that case, get a replacement price as well before you decide.",
       },
       {
         q: "Why does my AC need refrigerant every summer?",
@@ -275,7 +275,7 @@ const hvacBlog: BlogPost[] = [
       },
       {
         q: "What does an emergency AC repair cost in Hanford?",
-        a: "Emergency AC repairs in Hanford run $150–$1,800, depending on the failed part. The price should be given before any work begins. Calls are handled Mon–Sat, 7am–8pm; after-hours requests get a call back first thing the next business day.",
+        a: "Emergency AC repairs during business hours are priced at standard repair rates, typically $150–$1,500 depending on the failed part. You get the price before any work begins. Calls are handled Mon–Sat, 7am–8pm; after-hours requests get a call back first thing the next business day.",
       },
     ],
     relatedPosts: ["signs-your-ac-is-failing-hanford", "cost-of-ac-installation-hanford-ca-2026"],
