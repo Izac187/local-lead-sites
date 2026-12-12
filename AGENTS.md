@@ -101,6 +101,15 @@ gstack 1.109 (2026-12-08) renamed /ship to /gstack-ship and /verify to /build-ch
 - Schedule: `scripts/watchdog/install.sh [--uninstall]` installs launchd `com.ias.lead-sites-watchdog` (every 15 minutes, from the clone at `~/.lead-sites/repo`). Log: `~/.lead-sites/watchdog.log`.
 - The weekly report reads the state file and adds "Indexed: X of Y sitemap pages" and open problems per site.
 
+## Off-site brief (drafts only, never sends)
+
+- `node scripts/offsite-brief.mjs --dry-run` prints the monthly link brief: up to 5 link opportunities per live site, each with a drafted message. Without the flag it writes `Reports/Lead Sites Off-site <date>.md` to the vault and pushes. Pages offered once are remembered in `~/.lead-sites/offsite-state.json`.
+- `--prospects <slug>` writes a contractor prospect list plus a one-page pitch built from that week's report figures. Prospects come from web research and are not verified: check each licence on the CSLB site (its licence page cannot be read by a script). Prospect data goes to the vault, never the repo.
+- `--kit <slug>` writes a listing and review-request kit for the site's contractor partner. It needs `partner` filled in `scripts/report/sites.mjs` and refuses to run without it.
+- No script sends an email, submits a form or creates a listing. Google Business Profile is out of scope (owner decision 2026-12-11); the kit has no section for it.
+- Research prompts: `scripts/offsite/links.md`, `scripts/offsite/prospects.md`. The agent has read and web tools only and runs in an empty folder.
+- Schedule: `scripts/offsite/install.sh [--uninstall]` installs launchd `com.ias.lead-sites-offsite` (1st of each month, 08:00, from the clone at `~/.lead-sites/repo`). Log: `~/.lead-sites/offsite.log`.
+
 ## Durable context protocol
 
 - Treat chat transcripts and agent-specific memory as temporary. Put decisions, constraints, progress, and unresolved questions in repository files.
