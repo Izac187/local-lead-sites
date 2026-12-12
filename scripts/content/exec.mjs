@@ -40,6 +40,9 @@ export async function runAgent(cwd, prompt, { readOnly = false, timeoutMs = 20 *
       prompt,
       "--tools",
       readOnly ? READ_TOOLS : WRITE_TOOLS,
+      // Listing a tool does not grant it: without this, web searches and fetches are refused.
+      "--allowedTools",
+      readOnly ? READ_TOOLS : WRITE_TOOLS,
       "--permission-mode",
       "acceptEdits",
       "--setting-sources",

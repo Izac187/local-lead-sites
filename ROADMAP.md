@@ -39,6 +39,8 @@
 
 ---
 
+> **2026-12-11:** Google Business Profile work is paused by the owner. Link building, contractor prospecting, and the citation and review kit for a signed contractor are covered by `docs/plans/2026-12-11-offsite-prep.md` and `scripts/offsite-brief.mjs`. The sections below are kept as written in May 2026.
+
 ## Week 3–4: On-Page Optimization & GBP
 
 ### Technical
