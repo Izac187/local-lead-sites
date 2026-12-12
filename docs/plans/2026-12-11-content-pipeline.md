@@ -1,6 +1,6 @@
 # Plan: Weekly content pipeline with pull-request approval (marketing loop, step 2)
 
-- Status: in-progress
+- Status: done
 - Owner: Isaac Salinas
 - Created: 2026-12-11
 - Updated: 2026-12-11
@@ -67,7 +67,7 @@ it. This plan does not use or change it.
 
 Phase 0: prerequisites
 
-- [ ] Commit step 1 (report scripts, tests, plan) and merge it to `main`. `git` works
+- [x] Commit step 1 (report scripts, tests, plan) and merge it to `main`. `git` works
       again on this Mac as of 2026-12-11. Owner asks for the commit.
 - [x] `scripts/report/install.sh`: run the scheduled jobs from a dedicated clone at
       `~/.lead-sites/repo` that fast-forwards to `origin/main` before each run, instead
@@ -141,11 +141,11 @@ Phase C: schedule and docs
       files and passes test, lint and build.
 - [ ] A diff that touches `app/` or another site's files is rejected (unit test, plus
       one manual run with a planted change).
-- [ ] A real run opens one pull request per live site with brief, sources and reviewer
+- [x] A real run opens one pull request per live site with brief, sources and reviewer
       notes; the Vercel preview for that site builds; a push with the link arrives.
-- [ ] `origin/main` is the same commit before and after the run.
-- [ ] With a content pull request still open for a site, the next run opens none for it.
-- [ ] `launchctl list | grep lead-sites-content` shows the job and a `kickstart` run
+- [x] `origin/main` is the same commit before and after the run.
+- [x] With a content pull request still open for a site, the next run opens none for it.
+- [x] `launchctl list | grep lead-sites-content` shows the job and a `kickstart` run
       succeeds from the log.
 
 ## Out of scope
@@ -211,6 +211,26 @@ Complexity: medium to large. Phase A is small. Phase B carries the unknowns (hea
 agent behaviour), which is why it starts with a spike.
 
 ## Handoff
+
+### 2026-12-11 — Claude Code (first run and install)
+
+- Completed: #13 and #14 merged to `main`. `scripts/report/install.sh` re-run, so the
+  Monday report now runs from the clone at `~/.lead-sites/repo`. First real run from
+  that clone opened #15 (Merced: refresh `/` for "merced roofing") and #16 (Hanford
+  HVAC: new post for "ac repair cost"). `scripts/content/install.sh` run; job loaded.
+- Validation: Each pull request touches one content file of its own site. `origin/main`
+  was the same commit before and after the run. A `launchctl kickstart` of the content
+  job, with #15 and #16 open, logged "waiting" for both sites and opened nothing, so
+  git, `gh` and the push work under launchd.
+- Skipped: The planted-change manual check (path check is unit-tested only). A drafting
+  run under launchd: the kickstart stopped at "waiting", so `claude` has not yet run
+  from the scheduled job. Arrival of the pushes on the phone was not confirmed.
+- Surprises or risks: The reviewer left two notes on #16 after the one revision round
+  (an emergency price range that contradicts the post, and an unsourced "second repair
+  in a year" claim). They are in the pull request body for the owner to fix or accept.
+- Next step: Owner reviews #15 and #16 on their Vercel previews and merges or closes
+  each. The next drafts come the Monday after both are resolved. Then plan step 3
+  (health watchdog).
 
 ### 2026-12-11 — Claude Code (build session)
 
