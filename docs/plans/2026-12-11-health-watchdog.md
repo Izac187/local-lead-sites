@@ -1,6 +1,6 @@
 # Plan: Health watchdog for the lead sites (marketing loop, step 3)
 
-- Status: proposed
+- Status: in-progress
 - Owner: Isaac Salinas
 - Created: 2026-12-11
 - Updated: 2026-12-11
@@ -68,62 +68,62 @@ cannot: it only reveals a missing or rejected email key after accepting a real l
 
 Phase A: evaluation and state (pure, tested first)
 
-- [ ] `scripts/watchdog/checks.mjs` + `checks.test.mjs`: turn raw probe results into
+- [x] `scripts/watchdog/checks.mjs` + `checks.test.mjs`: turn raw probe results into
       `{ id, ok, detail }`: page (status 200, no `noindex` in headers or HTML),
       sitemap (200, URL count not down more than 20% on the last run), robots (200,
       does not disallow `/`), redirect (3xx to the real domain), voice probe (403 = ok,
       404 = not configured), health payload, indexing verdict per URL, domain expiry,
       deployment status, job freshness.
-- [ ] `scripts/watchdog/state.mjs` + `state.test.mjs`: `transition(previous, results,
+- [x] `scripts/watchdog/state.mjs` + `state.test.mjs`: `transition(previous, results,
       now)` → `{ alerts, recoveries, reminders, next }`. Two failures in a row before
       an alert; one recovery notice; one reminder a day while open; a check that
       could not run (network error on our side) changes nothing.
-- [ ] `scripts/report/sites.mjs` + test: add each site's `domain`, its `*.vercel.app`
+- [x] `scripts/report/sites.mjs` + test: add each site's `domain`, its `*.vercel.app`
       host for the redirect check, and the key pages to load (home, one service, one
       city, one post, `/calculator`).
 
 Phase B: the health endpoint (the only site change)
 
-- [ ] `lib/health.ts` + `lib/health.test.ts`: `healthReport(env, checkEmailKey)` →
+- [x] `lib/health.ts` + `lib/health.test.ts`: `healthReport(env, checkEmailKey)` →
       `{ site, commit, email: "ok" | "missing" | "rejected", leadEmail: boolean,
       voice: "ok" | "unset" }`. The email key is tested with one read call to Resend:
       a send-only key answers "restricted" (valid), a bad key answers "invalid".
-- [ ] `app/api/health/route.ts`: `GET`, requires header `x-watchdog-token` equal to
+- [x] `app/api/health/route.ts`: `GET`, requires header `x-watchdog-token` equal to
       env `WATCHDOG_TOKEN`; unset or wrong → 404. Never cached. `robots.ts` already
       disallows `/api/`.
-- [ ] Owner step, per Vercel project: add `WATCHDOG_TOKEN` (production) with
+- [x] Owner step, per Vercel project: add `WATCHDOG_TOKEN` (production) with
       `vercel env add`, then redeploy. The same value goes in `~/.lead-sites/watchdog.env`.
 
 Phase C: probes and the job
 
-- [ ] `scripts/watchdog/probe.mjs`: the network calls. HTTP fetches with a 15 s
+- [x] `scripts/watchdog/probe.mjs`: the network calls. HTTP fetches with a 15 s
       timeout and no redirect following; Search Console URL Inspection per sitemap
       URL (about 25 per site, inside the 2,000-a-day limit); Twilio number's voice
       URL; RDAP for domain expiry; `gh api` for the latest commit status on `main`.
-- [ ] `scripts/watchdog.mjs`: entry point. Every run: control URL, then the quick
+- [x] `scripts/watchdog.mjs`: entry point. Every run: control URL, then the quick
       checks (pages, sitemap, robots, redirects, form and voice endpoints, health).
       Once a day (first run after 06:00): the slow checks (indexing, Twilio number,
       domain expiry, deployment, Search Console login, job freshness). Then
       `transition`, write `~/.lead-sites/watchdog-state.json`, push. Flags:
       `--dry-run` (print every result, write nothing, push nothing), `--deep` (force
       the daily checks), `--site <slug>`.
-- [ ] `scripts/weekly-report.mjs` + `scripts/report/render.mjs` + test: read the
+- [x] `scripts/weekly-report.mjs` + `scripts/report/render.mjs` + test: read the
       state file when it exists and add "Indexed X of Y" and open problems to each
       site's row. Absent file → the report is unchanged.
-- [ ] `scripts/watchdog/install.sh`: launchd `com.ias.lead-sites-watchdog`, every
+- [x] `scripts/watchdog/install.sh`: launchd `com.ias.lead-sites-watchdog`, every
       15 minutes, from the clone at `~/.lead-sites/repo`. Idempotent, `--uninstall`.
 
 Phase D: docs
 
-- [ ] `AGENTS.md`: commands, what each check means, where state and log live, the
+- [x] `AGENTS.md`: commands, what each check means, where state and log live, the
       health endpoint and its token.
-- [ ] `IMPLEMENTATION.md`: session log row.
-- [ ] Obsidian vault wiki: page for the watchdog, linked from the report page.
+- [x] `IMPLEMENTATION.md`: session log row.
+- [x] Obsidian vault wiki: page for the watchdog, linked from the report page.
 
 ## Acceptance criteria
 
-- [ ] `npm test`, `npm run lint` and `npm run build` pass.
-- [ ] `node scripts/watchdog.mjs --dry-run --deep` prints a result for every check on
+- [x] `npm test`, `npm run lint` and `npm run build` pass.
+- [x] `node scripts/watchdog.mjs --dry-run --deep` prints a result for every check on
       both live sites and writes nothing.
 - [ ] `/api/health` answers 404 without the token and the flags with it, on both
       sites' production deployments. It reports "rejected" when run locally with a
@@ -137,7 +137,7 @@ Phase D: docs
 - [ ] The next weekly report dry run shows the "Indexed X of Y" figure.
 - [ ] `launchctl list | grep lead-sites-watchdog` shows the job; its log shows runs
       15 minutes apart.
-- [ ] No "New Lead" email and no Twilio call is produced by any check.
+- [x] No "New Lead" email and no Twilio call is produced by any check.
 
 ## Out of scope
 
@@ -164,8 +164,16 @@ Phase D: docs
   indexing changes over days.
 - **Alert on change, with a daily reminder.** A push per failed check would train
   the owner to ignore them.
-- **Open:** who adds `WATCHDOG_TOKEN` to the two Vercel projects (the owner, or this
-  session with `vercel env add` after approval). It is a production setting.
+- **Approved by the owner 2026-12-11** ("proceed, you set the token with the Vercel
+  CLI"): the health endpoint, running on the Mac, and this session setting
+  `WATCHDOG_TOKEN`. Set on both production projects as a sensitive value 2026-12-11;
+  the local copy is `~/.lead-sites/watchdog.env` (owner-only permissions).
+- **One indexing check per site, not per page.** A site with eight unindexed pages
+  gets one alert listing them, not eight.
+- **Domain expiry comes from the .com registry's RDAP server.** The general
+  `rdap.org` lookup refuses scripted clients (HTTP 403). Other endings are skipped.
+- **Deterministic daily checks alert on the first failure** (`need: 1`): login,
+  domain, Twilio number, deployment, jobs. The rest need two in a row.
 
 ## Risks
 
@@ -183,6 +191,31 @@ Complexity: medium. Phase A is the bulk and has no outside dependencies; Phase B
 small site change that needs a production setting.
 
 ## Handoff
+
+### 2026-12-11 — Claude Code (build session)
+
+- Completed: All file-level tasks, on branch `plan-step3`, pull request #18.
+  `WATCHDOG_TOKEN` added to both Vercel production projects and saved locally.
+- Validation: `npm test` 94 passed. Lint clean. Build passed. Live dry run with
+  `--deep`: 32 checks, all passing, lead delivery skipped (endpoint not deployed yet).
+  Indexed: Merced 16 of 24, Hanford HVAC 24 of 24. `/api/health` locally: 404 without
+  or with a wrong token; `email: rejected` with a bad key. Alert rules run against a
+  real missing page: silent, one alert, silent, one recovery.
+- Skipped: Everything that needs #18 on `main`: the production `/api/health` check,
+  `scripts/watchdog/install.sh`, the 15-minute log, the report's indexed line on real
+  state. The network-off run. Comparing indexed counts with Search Console's Pages
+  report by eye.
+- Surprises or risks:
+  - Merced has 8 of 24 sitemap pages not indexed. They start a 14-day clock on the
+    first real run, so expect one indexing alert for Merced about two weeks after
+    install unless they get indexed.
+  - Merced has no Twilio number, so its phone webhook is not checked (it answers 404).
+  - The first production deployment after merge must pick up `WATCHDOG_TOKEN`; if
+    lead delivery shows "health endpoint not answering", redeploy.
+- Next step: Owner merges #18. Then verify `/api/health` on both domains with the
+  token, run `scripts/watchdog/install.sh`, watch two runs in
+  `~/.lead-sites/watchdog.log`, and tick the remaining acceptance boxes. Then plan
+  step 4 (off-site prep).
 
 ### 2026-12-11 — Claude Code (planning session)
 
