@@ -10,7 +10,7 @@ export const siteConfig = {
   siteName: "Merced Roofing Pros",
   tagline: "Merced Roofing — Free Estimates · Licensed & Insured",
   description:
-    "Licensed and insured roofing contractors serving Merced, CA. Free estimates, same-day response. Roof repair, replacement, and inspection.",
+    "Merced roofing contractors for repair, replacement and inspection. See your cost range in 30 seconds, then get a free estimate. Callback Mon–Sat, 7am–8pm.",
   phone: "(209) 259-0978",
   phoneHref: "tel:+12092590978",
   email: "info@mercedroofingpro.com",
@@ -49,7 +49,7 @@ export const siteConfig = {
 
   hero: {
     eyebrow: "Merced County Roofing",
-    headlineLines: ["YOUR ROOF,", "FIXED RIGHT."],
+    headlineLines: ["MERCED ROOFING,", "FIXED RIGHT."],
     emberLine: "FREE ESTIMATE.",
     subcopy:
       "Licensed and insured roofing in Merced County. Call back in 30 minutes or less — Mon–Sat, 7am–8pm. Know what your roof costs before you commit to anyone.",
@@ -282,7 +282,7 @@ export const siteConfig = {
   // Per-page niche/geo copy. Generic UI labels stay hardcoded in components.
   pages: {
     home: {
-      metaTitle: "Merced Roofing Pros | Roofing Contractor Merced CA",
+      metaTitle: "Merced Roofing Pros | Roofing Contractor in Merced, CA",
       trustBar: [
         { label: "Licensed & Insured", sub: "CA CSLB certified" },
         { label: "30-Min Callback", sub: "Mon–Sat, 7am–8pm" },
