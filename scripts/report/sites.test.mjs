@@ -21,4 +21,14 @@ describe("report site map", () => {
       expect(site.keyPages.length).toBeGreaterThanOrEqual(4);
     }
   });
+
+  it("gives every live site what the off-site brief needs", () => {
+    for (const site of Object.values(REPORT_SITES)) {
+      if (!site.property) continue;
+      expect(site.trade).toBeTruthy();
+      expect(site.classification).toMatch(/^C-\d+$/);
+      expect(site.area).toMatch(/, CA/);
+      expect(site).toHaveProperty("partner");
+    }
+  });
 });

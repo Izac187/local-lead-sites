@@ -6,6 +6,9 @@
 // first is the blog file.
 // vercelHost, keyPages: for the watchdog. The *.vercel.app host must redirect to the
 // real domain; the key pages (home, a service, a city, a post, the calculator) must load.
+// trade, classification, area: for the off-site brief (contractor prospects and pitch).
+// partner: the contractor who takes the site's enquiries, once one has signed:
+//   { name, licenseNumber, classification, address, phone, reviewUrl? }. null until then.
 export const REPORT_SITES = {
   merced: {
     name: "Merced Roofing Pros",
@@ -14,6 +17,10 @@ export const REPORT_SITES = {
     twilioNumber: null,
     contentFiles: ["lib/blogPosts.data.ts", "lib/servicePages.data.ts", "lib/cities.data.ts", "lib/config.data.ts"],
     vercelHost: "merced-roofing-pros.vercel.app",
+    trade: "roofing",
+    classification: "C-39",
+    area: "Merced County, CA (Merced, Atwater, Los Banos, Livingston, Chowchilla, Winton)",
+    partner: null,
     keyPages: ["/", "/services/roof-repair", "/locations/merced", "/blog/cost-of-roof-replacement-merced-ca-2026", "/calculator"],
   },
   "hanford-hvac": {
@@ -23,6 +30,10 @@ export const REPORT_SITES = {
     twilioNumber: "+15597961710",
     contentFiles: ["blog", "services", "cities", "site"].map((f) => `config/sites/hanford-hvac/${f}.ts`),
     vercelHost: "hanford-hvac-pros.vercel.app",
+    trade: "heating and air conditioning",
+    classification: "C-20",
+    area: "Kings County, CA (Hanford, Lemoore, Corcoran, Armona, Stratford, Kettleman City)",
+    partner: null,
     keyPages: ["/", "/services/ac-repair", "/locations/hanford", "/blog/cost-of-ac-installation-hanford-ca-2026", "/calculator"],
   },
 };
