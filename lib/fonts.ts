@@ -1,12 +1,15 @@
 import type { SiteTheme } from "@/lib/siteConfig.types";
 import { mercedFontClassName } from "@/config/sites/merced/fonts";
 import { hanfordFontClassName } from "@/config/sites/hanford-hvac/fonts";
+import { hanfordWeldingFontClassName } from "@/config/sites/hanford-welding/fonts";
 
 /** next/font loaders must be module-level, so each site owns a fonts.ts and we pick by key. */
 export function fontClassName(key: SiteTheme["fonts"]): string {
   switch (key) {
     case "hanford-hvac":
       return hanfordFontClassName;
+    case "hanford-welding":
+      return hanfordWeldingFontClassName;
     case "merced":
     default:
       return mercedFontClassName;

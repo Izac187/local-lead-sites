@@ -117,7 +117,7 @@ export default function CalculatorSection() {
           </div>
         ) : (
           <p style={{ color: "rgba(var(--on-dark-rgb),0.4)", fontSize: "0.8125rem", fontFamily: "var(--font-body), system-ui, sans-serif", textAlign: "center", padding: "12px 0" }}>
-            Select all three options to see your estimate
+            Select all {calculator.inputs.length === 3 ? "three" : calculator.inputs.length === 4 ? "four" : calculator.inputs.length} options to see your estimate
           </p>
         )}
       </div>

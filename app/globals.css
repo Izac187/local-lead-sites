@@ -127,6 +127,9 @@
   /* Dark sections use the on-dark accent (same as --ember on Merced) */
   .on-dark .eyebrow-line { background-color: var(--accent-on-dark); }
   .on-dark .eyebrow-text { color: var(--accent-on-dark); }
+  /* Light form card inside the dark hero keeps the light-surface accent */
+  .on-dark .hero-form:not(.on-dark) .eyebrow-line { background-color: var(--ember); }
+  .on-dark .hero-form:not(.on-dark) .eyebrow-text { color: var(--ember); }
 }
 
 /* ── Blog body rendering ── */

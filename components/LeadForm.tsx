@@ -166,7 +166,7 @@ export default function LeadForm({ compact = false, prefillService, source, city
           id="lead-phone"
           type="tel"
           autoComplete="tel"
-          placeholder="(209) 555-0100"
+          placeholder={`${siteConfig.phone.slice(0, 5)} 555-0100`}
           aria-invalid={!!errors.phone}
           aria-describedby={errors.phone ? "lead-phone-error" : undefined}
           disabled={status === "sending"}

@@ -5,6 +5,7 @@ import type { ServicePageData } from "@/lib/servicePages.data";
 import type { BlogPost } from "@/lib/blogPosts.data";
 import mercedBundle from "@/config/sites/merced";
 import hanfordBundle from "@/config/sites/hanford-hvac";
+import hanfordWeldingBundle from "@/config/sites/hanford-welding";
 
 export type SiteBundle = {
   config: SiteConfig;
@@ -32,6 +33,8 @@ export function getActiveSite(): SiteBundle {
       return mercedBundle;
     case "hanford-hvac":
       return hanfordBundle;
+    case "hanford-welding":
+      return hanfordWeldingBundle;
     default:
       return mercedBundle;
   }

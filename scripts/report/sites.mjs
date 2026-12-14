@@ -36,4 +36,10 @@ export const REPORT_SITES = {
     partner: null,
     keyPages: ["/", "/services/ac-repair", "/locations/hanford", "/blog/cost-of-ac-installation-hanford-ca-2026", "/calculator"],
   },
+  "hanford-welding": {
+    name: "Hanford Welding Pros",
+    property: null,
+    sitemap: null,
+    twilioNumber: null,
+  },
 };
