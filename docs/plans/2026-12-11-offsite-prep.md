@@ -188,6 +188,18 @@ with pure cores; the research quality in Phase C is the main unknown.
 
 ## Handoff
 
+### 2026-12-13 — Claude Code (install)
+
+- Completed: #19 and #17 merged by the owner. Ran `scripts/offsite/install.sh` from
+  `~/.lead-sites/repo`: launchd job `com.ias.lead-sites-offsite` is loaded (1st of the
+  month, 08:00). Vault page `Lead Sites Off-site Brief` written, with index and log.
+- Validation: `launchctl list` shows the job with exit status 0. No scheduled run yet;
+  the first is 2027-01-01.
+- Skipped: A real (non-dry) run. `--prospects hanford-hvac`.
+- Surprises or risks: None new. The first brief may repeat the trial's pages.
+- Next step: Read the first brief on 2027-01-01. Fix the Merced climate-zone FAQ
+  through a content pull request.
+
 ### 2026-12-12 — Claude Code (build session)
 
 - Completed: `scripts/offsite-brief.mjs` with `scripts/offsite/` (link brief, prospect
