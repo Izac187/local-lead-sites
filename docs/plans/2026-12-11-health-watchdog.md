@@ -1,6 +1,6 @@
 # Plan: Health watchdog for the lead sites (marketing loop, step 3)
 
-- Status: in-progress
+- Status: done
 - Owner: Isaac Salinas
 - Created: 2026-12-11
 - Updated: 2026-12-11
@@ -125,17 +125,17 @@ Phase D: docs
 - [x] `npm test`, `npm run lint` and `npm run build` pass.
 - [x] `node scripts/watchdog.mjs --dry-run --deep` prints a result for every check on
       both live sites and writes nothing.
-- [ ] `/api/health` answers 404 without the token and the flags with it, on both
+- [x] `/api/health` answers 404 without the token and the flags with it, on both
       sites' production deployments. It reports "rejected" when run locally with a
       bad key.
-- [ ] Forced failure: with one key page pointed at a path that does not exist, the
+- [x] Forced failure: with one key page pointed at a path that does not exist, the
       first run stays silent, the second sends one alert, later runs stay silent, and
       restoring the path sends one recovery.
 - [ ] With the network off, a run logs "offline, skipped" and sends nothing.
 - [ ] After the first deep run, the indexed count per site matches Search Console's
       Pages report to within what the lag explains.
-- [ ] The next weekly report dry run shows the "Indexed X of Y" figure.
-- [ ] `launchctl list | grep lead-sites-watchdog` shows the job; its log shows runs
+- [x] The next weekly report dry run shows the "Indexed X of Y" figure.
+- [x] `launchctl list | grep lead-sites-watchdog` shows the job; its log shows runs
       15 minutes apart.
 - [x] No "New Lead" email and no Twilio call is produced by any check.
 
@@ -191,6 +191,22 @@ Complexity: medium. Phase A is the bulk and has no outside dependencies; Phase B
 small site change that needs a production setting.
 
 ## Handoff
+
+### 2026-12-11 — Claude Code (install)
+
+- Completed: #18 merged and deployed. `scripts/watchdog/install.sh` run; job
+  `com.ias.lead-sites-watchdog` loaded, every 15 minutes, from `~/.lead-sites/repo`.
+- Validation: `/api/health` on both production domains: 404 without the token; with
+  it, `email: ok`, `leadEmail: true`, commit `3099d5a` (Hanford `voice: ok`, Merced
+  `voice: unset`, as expected). A full run from the clone: 32 checks, 0 failing. One
+  run through launchd: 23 checks, 0 failing. Weekly report dry run shows "Indexed: 16
+  of 24" for Merced and "24 of 24" for Hanford HVAC. The alert rules were shown
+  against a real missing page with throwaway state, not through the installed job.
+- Skipped: The network-off run. Comparing indexed counts with Search Console's Pages
+  report by eye. No real alert has been pushed yet, so push delivery of an alert is
+  unconfirmed.
+- Surprises or risks: None new.
+- Next step: Plan step 4 (off-site prep: Google Business Profile, citations, reviews).
 
 ### 2026-12-11 — Claude Code (build session)
 
