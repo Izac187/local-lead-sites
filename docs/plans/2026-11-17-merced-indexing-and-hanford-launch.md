@@ -45,7 +45,7 @@
 - [x] Hanford lead email: hanfordhvacpros@gmail.com (set 2026-12-08).
 - [x] Hanford public URL: https://hanford-hvac-pros.vercel.app (the project's main alias is exempt from Vercel Authentication; the team-suffixed URL is still gated, which is fine). Owner turned Authentication off on the Merced project by mistake; harmless.
 - [x] RESEND_API_KEY + LEAD_EMAIL on hanford-hvac-pros (set 2026-12-08, sender apexvalleyleads.com).
-- [ ] Add call tracking so phone leads are counted. Hanford: Twilio call logs now cover this; Merced still open.
+- [x] Add call tracking so phone leads are counted. Hanford: Twilio call logs cover this; Merced: Twilio (209) 721-6269 since 2026-12-13.
 
 ## Acceptance criteria
 
@@ -67,6 +67,23 @@
 - 2026-11-17: vercel.app redirect lives in `next.config.mjs` (not Vercel dashboard) so every site project inherits it via `SITE_DOMAIN`.
 
 ## Handoff
+
+### 2026-12-13 — Claude Code (Merced call tracking: new Twilio number)
+
+- Completed: Owner dropped the port (entry below) and chose a new number instead.
+  Bought Twilio (209) 721-6269 (Merced, CA), named "Merced Roofing Pros", voice URL
+  `https://mercedroofingpro.com/api/voice` (POST). Replaced (209) 259-0978 with it in
+  `lib/config.data.ts`, `lib/servicePages.data.ts` and the ROADMAP's NAP line. Set
+  `twilioNumber` for Merced in `scripts/report/sites.mjs`, so the weekly report counts
+  its calls and the watchdog checks the line.
+- Validation: see the pull request for test, lint and build results and the live check.
+- Skipped: No fallback URL on the number (Hanford's is a Studio flow built for
+  Hanford). SMS stays off until A2P 10DLC is registered.
+- Surprises or risks: Listings already submitted with (209) 259-0978 now disagree with
+  the site; the owner needs to update each one. The old Google Voice number still
+  rings, and calls to it are not counted.
+- Next step: Owner places a test call (press 1 to connect; let one go to voicemail)
+  and updates the listings.
 
 ### 2026-12-13 — Claude Code (Merced call tracking: port started)
 

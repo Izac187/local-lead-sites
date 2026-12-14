@@ -19,7 +19,7 @@ export const servicePages: ServicePageData[] = [
     h1: "Roof Replacement in Merced, CA",
     metaTitle: "Roof Replacement Merced CA | Licensed Roofer | Merced Roofing Pros",
     metaDescription:
-      "Complete roof replacement in Merced, CA. Asphalt shingles, metal, and tile. Licensed C-39 contractor. Free estimates — call (209) 259-0978.",
+      "Complete roof replacement in Merced, CA. Asphalt shingles, metal, and tile. Licensed C-39 contractor. Free estimates — call (209) 721-6269.",
     summary:
       "A full tear-off and replacement is the right call when your roof is 20+ years old, has widespread shingle failure, or when repeated repairs no longer hold. We handle complete residential and commercial replacements across Merced County.",
     bullets: [
@@ -54,7 +54,7 @@ export const servicePages: ServicePageData[] = [
     h1: "Roof Repair in Merced, CA",
     metaTitle: "Roof Repair Merced CA | Same-Day Response | Merced Roofing Pros",
     metaDescription:
-      "Fast roof repair in Merced, CA. Leak detection, storm damage, missing shingles, flashing repair. Same-day response. Call (209) 259-0978.",
+      "Fast roof repair in Merced, CA. Leak detection, storm damage, missing shingles, flashing repair. Same-day response. Call (209) 721-6269.",
     summary:
       "Active leaks don't wait for business hours. Our repair crews cover Merced and surrounding Merced County communities, responding same day for roof leaks, missing shingles, damaged flashing, and storm-related damage.",
     bullets: [
@@ -89,7 +89,7 @@ export const servicePages: ServicePageData[] = [
     h1: "Emergency Roof Repair — Merced County",
     metaTitle: "Emergency Roof Repair Merced CA | Same-Day Tarping | Merced Roofing Pros",
     metaDescription:
-      "Emergency roof repair in Merced, CA. Active leaks, storm damage, fallen debris. Same-day tarping and repair. Call now: (209) 259-0978.",
+      "Emergency roof repair in Merced, CA. Active leaks, storm damage, fallen debris. Same-day tarping and repair. Call now: (209) 721-6269.",
     summary:
       "When a storm hits the Central Valley or a branch punches through your roof, you need a crew on-site fast. We dispatch emergency tarp teams and repair crews across Merced, Atwater, Los Banos, and Livingston — same day, Mon–Sat.",
     bullets: [
@@ -124,7 +124,7 @@ export const servicePages: ServicePageData[] = [
     h1: "Metal Roofing Installation — Merced, CA",
     metaTitle: "Metal Roofing Merced CA | Standing Seam & Steel | Merced Roofing Pros",
     metaDescription:
-      "Metal roofing installation in Merced, CA. Standing seam, corrugated steel, and metal tiles. Built for Central Valley heat. Free estimate: (209) 259-0978.",
+      "Metal roofing installation in Merced, CA. Standing seam, corrugated steel, and metal tiles. Built for Central Valley heat. Free estimate: (209) 721-6269.",
     summary:
       "Metal roofing is the highest-performing option for Central Valley homes. With Merced summers regularly hitting 105°F+, metal's reflectivity, 50-year lifespan, and low maintenance cost make it the top choice for long-term value.",
     bullets: [
@@ -159,7 +159,7 @@ export const servicePages: ServicePageData[] = [
     h1: "Flat Roof & TPO Roofing — Merced, CA",
     metaTitle: "Flat Roofing Merced CA | TPO & Modified Bitumen | Merced Roofing Pros",
     metaDescription:
-      "Flat roof installation and repair in Merced, CA. TPO single-ply, modified bitumen, and EPDM. Commercial and residential. Call (209) 259-0978.",
+      "Flat roof installation and repair in Merced, CA. TPO single-ply, modified bitumen, and EPDM. Commercial and residential. Call (209) 721-6269.",
     summary:
       "Flat and low-slope roofs require specialized systems. We install and repair TPO single-ply membrane, modified bitumen, and EPDM systems for Merced County commercial buildings, warehouses, and residential flat-roof structures.",
     bullets: [
@@ -194,7 +194,7 @@ export const servicePages: ServicePageData[] = [
     h1: "Storm Damage Roof Repair — Merced County",
     metaTitle: "Storm Damage Roof Repair Merced CA | Insurance Claims | Merced Roofing Pros",
     metaDescription:
-      "Storm damage roof repair in Merced, CA. Hail, wind, and fallen tree limb damage. Insurance claim documentation provided. Call (209) 259-0978.",
+      "Storm damage roof repair in Merced, CA. Hail, wind, and fallen tree limb damage. Insurance claim documentation provided. Call (209) 721-6269.",
     summary:
       "Merced County's wet season brings high winds through Pacheco Pass and occasional hail that strips granules and cracks tile. We document storm damage for insurance claims and complete repairs quickly to prevent interior water damage.",
     bullets: [
