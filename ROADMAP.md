@@ -65,7 +65,7 @@
 - [ ] **GBP posts**: Weekly post — use blog content excerpts with CTA
 
 ### Local Citations (Priority Order)
-Submit NAP (Name: Merced Roofing Pros, Address: Merced CA 95340, Phone: (209) 259-0978) to:
+Submit NAP (Name: Merced Roofing Pros, Address: Merced CA 95340, Phone: (209) 721-6269) to:
 1. **Yelp for Business** — yelp.com/biz/add
 2. **Angi (formerly Angie's List)** — pro.angi.com
 3. **HomeAdvisor** — pro.homeadvisor.com

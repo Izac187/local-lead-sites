@@ -11,8 +11,8 @@ export const siteConfig = {
   tagline: "Merced Roofing — Free Estimates · Licensed & Insured",
   description:
     "Merced roofing contractors for repair, replacement and inspection. See your cost range in 30 seconds, then get a free estimate. Callback Mon–Sat, 7am–8pm.",
-  phone: "(209) 259-0978",
-  phoneHref: "tel:+12092590978",
+  phone: "(209) 721-6269",
+  phoneHref: "tel:+12097216269",
   email: "info@mercedroofingpro.com",
   domain: "mercedroofingpro.com",
 
@@ -249,7 +249,7 @@ export const siteConfig = {
     locationPage: {
       metaTitle: "Roofing Contractor {city}, CA | Free Estimates | Merced Roofing Pros",
       metaDescription:
-        "Licensed roofing contractor in {city}, CA. Roof replacement, repair, and emergency leak response. Serving {zips}. Call (209) 259-0978.",
+        "Licensed roofing contractor in {city}, CA. Roof replacement, repair, and emergency leak response. Serving {zips}. Call (209) 721-6269.",
       ogTitle: "Roofing Contractor in {city}, CA",
       ogDescription:
         "Expert roof repair and replacement in {city}, CA. Same-day emergency response. Licensed & insured. Free estimates.",
@@ -298,7 +298,7 @@ export const siteConfig = {
     about: {
       metaTitle: "About Merced Roofing Pros | Licensed C-39 Contractor Merced CA",
       metaDescription:
-        "Merced Roofing Pros is a licensed, insured C-39 roofing contractor serving Merced County, CA. Roof repair, replacement & gutters. Free estimates — (209) 259-0978.",
+        "Merced Roofing Pros is a licensed, insured C-39 roofing contractor serving Merced County, CA. Roof repair, replacement & gutters. Free estimates — (209) 721-6269.",
       paragraphs: [
         "We're a roofing contractor based in Merced, California. We serve homeowners and property managers across Merced County with roof repair, replacement, and inspection.",
         "The Central Valley has specific roofing demands: 110°F+ summers, dense tule fog in winter, and concentrated rain from November through March. We work exclusively in this region — no national franchise, no crews flown in from elsewhere.",
@@ -321,7 +321,7 @@ export const siteConfig = {
     contact: {
       metaTitle: "Contact Merced Roofing Pros | Free Roofing Estimate Merced CA",
       metaDescription:
-        "Get a free roofing estimate in Merced, CA. Call (209) 259-0978 or submit our quick form — a licensed contractor calls back within 30 minutes, Mon–Sat 7am–8pm.",
+        "Get a free roofing estimate in Merced, CA. Call (209) 721-6269 or submit our quick form — a licensed contractor calls back within 30 minutes, Mon–Sat 7am–8pm.",
     },
     calculator: {
       metaTitle: "Roofing Cost Calculator — Merced, CA",

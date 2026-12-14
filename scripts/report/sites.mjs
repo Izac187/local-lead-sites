@@ -14,7 +14,7 @@ export const REPORT_SITES = {
     name: "Merced Roofing Pros",
     property: "https://mercedroofingpro.com/",
     sitemap: "https://mercedroofingpro.com/sitemap.xml",
-    twilioNumber: null,
+    twilioNumber: "+12097216269",
     contentFiles: ["lib/blogPosts.data.ts", "lib/servicePages.data.ts", "lib/cities.data.ts", "lib/config.data.ts"],
     vercelHost: "merced-roofing-pros.vercel.app",
     trade: "roofing",
