@@ -65,7 +65,7 @@ const weldingBlog: BlogPost[] = [
   {
     slug: "field-repair-or-haul-to-shop-harvest-breakdown",
     title: "Harvest Breakdown: Field Repair or Haul It to the Shop?",
-    metaTitle: "Field Weld or Haul to the Shop? Harvest Breakdown Guide | Hanford Welding Pros",
+    metaTitle: "Field Weld or Haul to the Shop? Harvest Guide | Hanford Welding Pros",
     metaDescription:
       "A cracked frame mid-harvest forces a fast decision. How Kings County growers decide between a field weld and hauling the machine to a shop.",
     publishDate: "2026-12-10",
@@ -118,7 +118,7 @@ const weldingBlog: BlogPost[] = [
   {
     slug: "can-cast-iron-be-welded-farm-equipment",
     title: "Can Cast Iron Be Welded? What Works on Farm Equipment",
-    metaTitle: "Can Cast Iron Be Welded? Farm Equipment Repair Guide | Hanford Welding Pros",
+    metaTitle: "Can Cast Iron Be Welded? Farm Equipment Guide | Hanford Welding Pros",
     metaDescription:
       "Cast iron, steel, aluminum and hardfacing: which farm equipment parts weld well, which are a gamble, and how to tell what your part is made of.",
     publishDate: "2026-12-10",

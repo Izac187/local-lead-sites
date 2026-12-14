@@ -6,7 +6,7 @@ const weldingServices: ServicePageData[] = [
     slug: "farm-equipment-welding",
     title: "Farm Equipment Welding",
     h1: "Farm Equipment Welding in Hanford, CA",
-    metaTitle: "Farm Equipment Welding Hanford CA | On-Site Ag Repair | Hanford Welding Pros",
+    metaTitle: "Farm Equipment Welding Hanford CA | On-Site | Hanford Welding Pros",
     metaDescription:
       "On-site farm equipment welding in Hanford and Kings County. Cracked frames, hitch points, buckets, tillage tools, hardfacing. Licensed C-60. Call (559) 555-0100.",
     summary:
@@ -41,7 +41,7 @@ const weldingServices: ServicePageData[] = [
     slug: "emergency-mobile-welding",
     title: "Emergency Mobile Welding",
     h1: "Emergency Mobile Welding in Hanford, CA",
-    metaTitle: "Emergency Mobile Welding Hanford CA | Harvest Breakdowns | Hanford Welding Pros",
+    metaTitle: "Emergency Mobile Welding Hanford CA | Hanford Welding Pros",
     metaDescription:
       "Equipment down in Kings County? Emergency mobile welding in Hanford, Lemoore and Corcoran. 30-minute callback, Mon–Sat 7am–8pm. Call (559) 555-0100.",
     summary:
@@ -76,7 +76,7 @@ const weldingServices: ServicePageData[] = [
     slug: "trailer-repair-welding",
     title: "Trailer & Hitch Repair",
     h1: "Trailer Repair Welding in Hanford, CA",
-    metaTitle: "Trailer Repair Welding Hanford CA | Frames, Tongues & Hitches | Hanford Welding Pros",
+    metaTitle: "Trailer Repair Welding Hanford CA | Hanford Welding Pros",
     metaDescription:
       "Trailer and hitch welding in Hanford, CA. Cracked frames, tongues, couplers, ramps, spring hangers and fenders on stock, flatbed and utility trailers. Call (559) 555-0100.",
     summary:
@@ -111,7 +111,7 @@ const weldingServices: ServicePageData[] = [
     slug: "irrigation-pipe-welding",
     title: "Irrigation & Pipe Welding",
     h1: "Irrigation Pipe Welding in Hanford, CA",
-    metaTitle: "Irrigation Pipe Welding Hanford CA | Mainline, Pump Stands & Risers | Hanford Welding Pros",
+    metaTitle: "Irrigation Pipe Welding Hanford CA | Hanford Welding Pros",
     metaDescription:
       "On-site irrigation welding in Kings County. Steel and aluminum mainline, pump stands, risers, standpipes and valve boxes repaired in the field. Call (559) 555-0100.",
     summary:
@@ -146,7 +146,7 @@ const weldingServices: ServicePageData[] = [
     slug: "gates-corrals-fencing",
     title: "Gates, Corrals & Pipe Fence",
     h1: "Gate & Corral Welding in Hanford, CA",
-    metaTitle: "Gate & Corral Welding Hanford CA | Ranch Gates & Pipe Fence | Hanford Welding Pros",
+    metaTitle: "Gate & Corral Welding Hanford CA | Ranch Gates | Hanford Welding Pros",
     metaDescription:
       "Ranch gates, pipe corrals, loading chutes and steel fence welded on site in Hanford and Kings County. Repairs and new builds. Licensed C-60. Call (559) 555-0100.",
     summary:
@@ -181,7 +181,7 @@ const weldingServices: ServicePageData[] = [
     slug: "custom-fabrication",
     title: "Custom Fabrication",
     h1: "Custom Metal Fabrication in Hanford, CA",
-    metaTitle: "Custom Fabrication Hanford CA | Brackets, Racks & Farm Builds | Hanford Welding Pros",
+    metaTitle: "Custom Fabrication Hanford CA | Farm Builds | Hanford Welding Pros",
     metaDescription:
       "Custom steel and aluminum fabrication in Hanford, CA. Brackets, racks, guards, implement modifications, truck beds and one-off farm builds. Written quotes. Call (559) 555-0100.",
     summary:

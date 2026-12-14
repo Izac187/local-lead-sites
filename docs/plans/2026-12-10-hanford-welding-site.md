@@ -116,3 +116,17 @@ Source of the brief: `docs/superpowers/specs/2026-05-12-rank-and-rent-network-de
 - Next step: owner reviews `NEXT_PUBLIC_SITE=hanford-welding npm run build && npx next start -p 3457`
   on a phone-width screen (owner approved the screenshots 2026-12-10 and asked for the commit);
   then push and start the launch steps once the owner has a domain.
+
+### 2026-12-13 — Claude Code
+
+- Completed: `hanford-welding-site` rebased onto `origin/main` at 778da47. Follow-up commit:
+  welding bundle added to `lib/content.test.ts`, a welding entry (no property, sitemap or Twilio
+  number yet) in `scripts/report/sites.mjs`, and eleven welding `metaTitle`s shortened to 70
+  characters or fewer (two blog titles that failed the content test, plus nine page and service
+  titles the test does not check). Branch pushed and a pull request opened.
+- Validation: vitest 122/122, lint clean, welding build green. `tsc --noEmit` reports one error,
+  TS2802 on the `matchAll` loop in `lib/content.test.ts`; the same error is on `main`.
+- Skipped: not merged or deployed. No Vercel project, domain, phone or inbox.
+- Surprises or risks: the city page title is a template; it reaches exactly 70 characters for
+  a 14-character city name. Local `main` is behind `origin/main`.
+- Next step: owner reviews and merges the pull request; then the launch steps once there is a domain.

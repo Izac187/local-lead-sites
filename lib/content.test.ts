@@ -7,10 +7,12 @@ import { SITE_SLUGS } from "@/config/sites/registry";
 import type { SiteBundle } from "@/lib/site";
 import merced from "@/config/sites/merced";
 import hanfordHvac from "@/config/sites/hanford-hvac";
+import hanfordWelding from "@/config/sites/hanford-welding";
 
 const BUNDLES: Record<(typeof SITE_SLUGS)[number], SiteBundle> = {
   merced,
   "hanford-hvac": hanfordHvac,
+  "hanford-welding": hanfordWelding,
 };
 
 const STRICT_FROM = "2026-12-11";

@@ -237,7 +237,7 @@ const hanfordWeldingConfig = {
       ctaHeading: "Need a welder at your place?",
     },
     blogIndex: {
-      metaTitle: "Welding & Equipment Repair Guides for Kings County | Hanford Welding Pros",
+      metaTitle: "Welding & Equipment Repair Guides | Hanford Welding Pros",
       metaDescription:
         "Mobile welding costs, field-repair decisions and pre-harvest checks for Kings County growers, dairies and shops. Written by licensed C-60 welding contractors.",
       ogTitle: "Hanford Welding Blog — Costs, Repairs & Field Guides",
@@ -260,7 +260,7 @@ const hanfordWeldingConfig = {
       coverageNoteSuffix: "surrounding Kings County farm ground. Mon–Sat, 7am–8pm.",
     },
     locationPage: {
-      metaTitle: "Mobile Welding {city}, CA | Farm & Equipment Repair | Hanford Welding Pros",
+      metaTitle: "Mobile Welding {city}, CA | Farm Repair | Hanford Welding Pros",
       metaDescription:
         "Mobile welder in {city}, CA. Farm equipment, trailer, irrigation pipe and gate repair, plus custom fabrication. Serving {zips}. Call (559) 555-0100.",
       ogTitle: "Mobile Welding in {city}, CA",
@@ -326,7 +326,7 @@ const hanfordWeldingConfig = {
       ],
     },
     services: {
-      metaTitle: "Welding Services Hanford CA | Farm, Trailer, Pipe & Fab | Hanford Welding Pros",
+      metaTitle: "Welding Services Hanford CA | Farm & Trailer | Hanford Welding Pros",
       metaDescription:
         "Mobile welding services in Hanford, CA: farm equipment repair, emergency field welding, trailer and hitch repair, irrigation pipe, gates and corrals, custom fabrication. Licensed C-60.",
       heading: "Welding Services in Hanford, CA",
