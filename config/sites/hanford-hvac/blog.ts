@@ -280,6 +280,94 @@ const hvacBlog: BlogPost[] = [
     ],
     relatedPosts: ["signs-your-ac-is-failing-hanford", "cost-of-ac-installation-hanford-ca-2026"],
   },
+  {
+    slug: "how-to-choose-best-ac-repair-hanford",
+    title: "How to Choose the Best AC Repair in Hanford, CA",
+    metaTitle: "How to Choose the Best AC Repair in Hanford, CA",
+    metaDescription:
+      "The best AC repair in Hanford starts with a C-20 license you can check, a written price before work, and a fix for the cause. Use this checklist to hire.",
+    publishDate: "2026-12-14",
+    category: "how-to",
+    excerpt:
+      "The best AC repair in Hanford is not the first truck that shows up. It is a C-20 licensed contractor with EPA-certified techs who prices the job in writing and fixes the cause. Here is how to check.",
+    readingMinutes: 6,
+    keyTakeaways: [
+      "Hire a contractor with an active CSLB C-20 license, and check it yourself before they start.",
+      "Anyone who handles refrigerant must hold EPA Section 608 certification.",
+      "Get the failed part and the total price in writing before any work begins.",
+      "On a replacement, never pay more than 10% of the price or $1,000 down, whichever is less.",
+    ],
+    body: `
+<p>The best AC repair in Hanford is a contractor that passes four checks: an active <strong>C-20 license</strong> from the Contractors State License Board (CSLB), technicians with <strong>EPA Section 608 certification</strong> for refrigerant work, a <strong>written price before any work starts</strong>, and a diagnosis that fixes the cause, not just the symptom. If a company fails any one of these, keep looking, even in a heat wave.</p>
+
+<h2>Why the Choice Matters More in Hanford</h2>
+<p>Hanford summers hold above 100°F for weeks, and air conditioners here run almost nonstop for months. A repair that only gets the system through the afternoon will fail again in the next hot stretch. Ag dust from the farmland around town packs condenser coils, and many older homes near Courthouse Square have aging systems on undersized ducts. A good technician looks at all of that, not just the part that quit.</p>
+<p>The pressure to hire fast is also highest in July, when a dead AC in a hot house makes any offer look good. The checks below take a few minutes and work just as well on the phone as in person.</p>
+
+<h2>Check 1: An Active C-20 License</h2>
+<p>In California, AC work is licensed under the CSLB's <strong>C-20 Warm-Air Heating, Ventilating and Air-Conditioning</strong> classification. It covers installing, servicing and repairing air-conditioning systems and the ducts, registers, thermostatic controls and filters connected to them.</p>
+<p>Since January 1, 2025, a person without a license may only take jobs under <strong>$1,000</strong> in total labor and materials, and only if the job needs no building permit and they hire no workers. Many AC repairs cost more than that, and any equipment replacement needs a permit. So for almost any real AC job, the person doing it needs a license.</p>
+<p>How to check:</p>
+<ol>
+  <li>Ask which CSLB license the contractor holds. A licensed contractor tells you without hesitation.</li>
+  <li>Look it up on the CSLB website. Confirm the status is active and that C-20 is listed among the classifications.</li>
+  <li>Make sure the business name on the license matches the name on the estimate and the truck.</li>
+</ol>
+
+<h2>Check 2: EPA-Certified Technicians</h2>
+<p>Federal rules require anyone who services or repairs equipment that could release refrigerant to hold <strong>EPA Section 608 certification</strong>. That covers recharging, leak repair, and replacing a compressor or coil. If a technician will open the refrigerant lines on your system, it is fair to ask whether they are certified.</p>
+<p>Refrigerant is also where a weak repair shows up most often. An AC does not use refrigerant up. If the system is low, it is leaking. A technician who tops it off every summer without finding the leak is selling you the same repair again next year.</p>
+
+<h2>Check 3: The Price in Writing Before Work Starts</h2>
+<p>A good contractor diagnoses first and prices second. Before you say yes, the estimate should name:</p>
+<ul>
+  <li>The failed part, and how they confirmed it failed.</li>
+  <li>The total price, including parts, labor and any refrigerant.</li>
+  <li>Any other worn parts they found, and which ones need to be fixed now and which can wait.</li>
+</ul>
+<p>Common repairs in Hanford have fairly steady price ranges. Our guide to <a href="/blog/ac-repair-cost-hanford">AC repair costs in Hanford</a> lists them by failure, so you can tell whether a quote is in the normal range before you agree to it.</p>
+
+<h2>Check 4: A Fix for the Cause</h2>
+<p>The best technicians ask why a part failed. A burned capacitor can be the end of the story, or it can be the sign of a condenser coil so packed with dust that the whole outdoor unit runs hot. Ask the technician what caused the failure and what would stop it from happening again. A clear answer is a good sign. "These just go bad" with no further look is not.</p>
+<p>On an older system, a good contractor will also tell you when a repair no longer makes sense. If the system is 12 years old or more and the compressor or coil has failed, ask for a replacement price next to the repair price so you can compare both.</p>
+
+<h2>If the Answer Is Replacement</h2>
+<p>A replacement is a bigger contract, and the CSLB sets clear limits on it:</p>
+<ul>
+  <li><strong>Down payment:</strong> no more than 10% of the contract price or $1,000, whichever is less.</li>
+  <li><strong>Later payments:</strong> should not run ahead of the work done or the materials delivered.</li>
+  <li><strong>Permit:</strong> in Hanford, the contractor pulls it with the City of Hanford Building Division. In Armona, Stratford and Kettleman City, permits go through Kings County Community Development.</li>
+</ul>
+<p>A contractor who asks for most of the money up front, or suggests skipping the permit to save time, has failed the test. For what a new system should cost, see our <a href="/blog/cost-of-ac-installation-hanford-ca-2026">AC installation cost guide</a>.</p>
+
+<h2>Warning Signs to Walk Away From</h2>
+<ul>
+  <li>No CSLB license to look up, or a license that does not match the business name.</li>
+  <li>A price that only appears after the work is done.</li>
+  <li>A refrigerant recharge with no mention of a leak.</li>
+  <li>Pressure to replace the whole system before anyone has diagnosed it.</li>
+  <li>A large cash payment asked for before work starts.</li>
+</ul>
+
+<h2>Get Your AC Looked At</h2>
+<p>For a rough number on your home first, try the <a href="/calculator">HVAC cost calculator</a>. To see what a repair visit covers, read the <a href="/services/ac-repair">AC repair page</a>, or the <a href="/services/emergency-hvac-repair">emergency repair page</a> if your house is hot right now. Local details are on the <a href="/locations/hanford">Hanford service area page</a>. When you are ready, <a href="/contact">request a free estimate</a> and a licensed C-20 HVAC technician will call you back within 30 minutes during business hours (Mon–Sat, 7am–8pm), with the price in writing before any work begins.</p>
+`,
+    faqs: [
+      {
+        q: "How do I check an AC contractor's license in California?",
+        a: "Ask which CSLB license the contractor holds and look it up on the CSLB website. Check that the license is active, that it lists the C-20 classification for heating, ventilating and air conditioning, and that the name matches the business on your estimate.",
+      },
+      {
+        q: "Can a handyman fix my AC in Hanford?",
+        a: "Only for very small jobs. Since January 1, 2025, an unlicensed person may take work under $1,000 in total, and only if it needs no permit and no hired workers. Refrigerant work also requires EPA Section 608 certification. For most AC repairs and any replacement, hire a licensed C-20 contractor.",
+      },
+      {
+        q: "How much should I pay up front for a new AC?",
+        a: "Under CSLB rules, a down payment should be no more than 10% of the contract price or $1,000, whichever is less. Later payments should not run ahead of the work done or materials delivered.",
+      },
+    ],
+    relatedPosts: ["ac-repair-cost-hanford", "signs-your-ac-is-failing-hanford"],
+  },
 ];
 
 export default hvacBlog;
