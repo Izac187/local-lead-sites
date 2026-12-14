@@ -68,6 +68,26 @@
 
 ## Handoff
 
+### 2026-12-13 — Claude Code (Merced call tracking: port started)
+
+- Completed: Owner chose to port Merced's (209) 259-0978 to Twilio so the number on the
+  site and listings stays the same. Twilio's portability check says the number is
+  portable and needs the losing carrier's account number and PIN. Set
+  `TWILIO_AUTH_TOKEN` and `CALL_FORWARD_TO` (same forwarding phone as Hanford) on the
+  merced-roofing-pros Vercel project and redeployed, so `/api/voice` is live there.
+- Validation: unsigned form POST to https://mercedroofingpro.com/api/voice returns 403
+  (was 404). Watchdog dry run for Merced: all checks ok.
+- Skipped, on purpose until the port completes: `twilioNumber` for Merced in
+  `scripts/report/sites.mjs`. Set early, the report would show 0 calls instead of
+  "not measured" and the watchdog would alert that the number is not on Twilio.
+- Surprises or risks: A ported number arrives in Twilio with no voice URL, so calls
+  fail until it is pointed at the site; do that the day the port completes. An empty
+  POST to `/api/voice` returns 500 on both sites (Twilio never sends one).
+- Next step: Owner unlocks the number at its current carrier and submits the port
+  request in the Twilio console. On the port date: set the number's voice URL to
+  `https://mercedroofingpro.com/api/voice` (POST), place a test call, then set
+  `twilioNumber: "+12092590978"` for Merced and tick the call-tracking item above.
+
 ### 2026-12-08 (reviews removed) — Claude Code
 
 - Completed: homepage reviews section removed from both sites at the owner's request (rating 4.9, counts 87/64 and three testimonials per site were placeholders). Removed the section and its GoogleG/Star helpers in `app/page.tsx`, the "Reviews" header nav link, the config fields in both site configs, and the `Testimonial` type. Root DESIGN.md keeps the spec with a note.
