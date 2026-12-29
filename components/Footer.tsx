@@ -92,6 +92,7 @@ export default function Footer() {
                 { href: "/blog", label: `${siteConfig.niche} Blog` },
                 { href: "/about", label: "About Us" },
                 { href: "/contact", label: "Contact" },
+                { href: "/privacy", label: "Privacy Policy" },
               ].map(({ href, label }) => (
                 <li key={href}>
                   <Link
