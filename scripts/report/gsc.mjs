@@ -10,7 +10,12 @@ import os from "node:os";
 import path from "node:path";
 import { serviceAccountToken } from "./serviceAccount.mjs";
 
-const SECRETS_FILE = process.env.GSC_OAUTH_SECRETS_FILE ?? path.join(os.homedir(), "Documents/gsc_client_secrets.json");
+// macOS blocks background jobs from ~/Documents (the read hangs forever, which stopped
+// every scheduled job from 2026-12-21), so the copy in ~/.lead-sites wins when present.
+const LOCAL_SECRETS = path.join(os.homedir(), ".lead-sites/gsc_client_secrets.json");
+const SECRETS_FILE =
+  process.env.GSC_OAUTH_SECRETS_FILE ??
+  (fs.existsSync(LOCAL_SECRETS) ? LOCAL_SECRETS : path.join(os.homedir(), "Documents/gsc_client_secrets.json"));
 const TOKEN_FILE = path.join(os.homedir(), ".gsc-mcp/oauth-token.json");
 const TIMEOUT_MS = 30_000; // a request with no timeout once hung a scheduled run for a week
 

@@ -59,4 +59,42 @@ export async function fetchCallDates(sid, token, number, since) {
   return dates;
 }
 
+// The whisper ("press 1 to connect") and its wait last about 12 seconds, so a forwarded
+// leg longer than this means the owner pressed 1 and talked. Twilio does not record the
+// key press itself, so a very short answered call can read as not picked up.
+const WHISPER_SECONDS = 15;
+
+/** What happened to one inbound call, from its forwarded legs and any voicemail left. */
+export function callOutcome(legs, voicemailSeconds) {
+  if (legs.some((l) => l.status === "completed" && Number(l.duration) > WHISPER_SECONDS)) return "Answered";
+  if (voicemailSeconds > 0) return `Voicemail left (${voicemailSeconds}s)`;
+  return legs.length ? "Not picked up" : "Hung up before it rang";
+}
+
+/** The newest inbound calls to `number` since `since`: [{ start, from, seconds, outcome }]. */
+export async function fetchCallLog(sid, token, number, since, limit = 20) {
+  const auth = "Basic " + Buffer.from(`${sid}:${token}`).toString("base64");
+  const get = async (path) => {
+    const res = await fetch(`https://api.twilio.com/2010-04-01/Accounts/${sid}${path}`, {
+      headers: { Authorization: auth },
+      signal: AbortSignal.timeout(TIMEOUT_MS),
+    });
+    if (!res.ok) throw new Error(`Twilio call log: HTTP ${res.status}`);
+    return res.json();
+  };
+  const [{ calls }, { recordings }] = await Promise.all([
+    get(`/Calls.json?PageSize=100&To=${encodeURIComponent(number)}&StartTime%3E=${since}`),
+    get(`/Recordings.json?PageSize=200&DateCreated%3E=${since}`),
+  ]);
+  const voicemail = new Map(recordings.map((r) => [r.call_sid, Number(r.duration)]));
+  const inbound = calls.filter((c) => c.direction === "inbound").slice(0, limit);
+  const legs = await Promise.all(inbound.map((c) => get(`/Calls.json?ParentCallSid=${c.sid}`)));
+  return inbound.map((c, i) => ({
+    start: new Date(c.start_time).toISOString(),
+    from: c.from,
+    seconds: Number(c.duration),
+    outcome: callOutcome(legs[i].calls, voicemail.get(c.sid) ?? 0),
+  }));
+}
+
 export const countInPeriod = (dates, period) => dates.filter((d) => inPeriod(d, period)).length;

@@ -1,6 +1,6 @@
 # Plan: Live report page (search, calls and form leads on one page)
 
-- Status: in progress (code built; waiting on owner for Google key, password and go-ahead to open the PR)
+- Status: live (2026-12-28); follow-up PR open for call list and caller ID
 - Owner: Claude Code
 - Created: 2026-12-28
 - Updated: 2026-12-28
@@ -58,9 +58,9 @@ expired after 7 days).
       `schedules` versus `crons` before writing it.
 - [x] `scripts/watchdog.mjs`: drop the "Weekly report job" check; add a check that
       `/report` answers 401 without a password (present and locked).
-- [ ] `scripts/content-pipeline.mjs`: unchanged call to `weekly-report.mjs --json`;
+- [x] `scripts/content-pipeline.mjs`: unchanged call to `weekly-report.mjs --json`;
       confirm it works with the service account.
-- [ ] Vercel settings on `merced-roofing-pros` (production, sensitive):
+- [x] Vercel settings on `merced-roofing-pros` (production, sensitive):
       `GSC_SERVICE_ACCOUNT_JSON`, `RESEND_REPORT_API_KEY`, `TWILIO_ACCOUNT_SID`,
       `REPORT_PASSWORD`, `NTFY_TOPIC`, `CRON_SECRET`. `TWILIO_AUTH_TOKEN` is already there.
 - [ ] After the page is verified live: `scripts/report/install.sh --uninstall` on the
@@ -166,3 +166,30 @@ expired after 7 days).
   working unless Google revokes it; then update `GSC_OAUTH_REFRESH_TOKEN`.
 - Next step: Owner sets `REPORT_PASSWORD` and approves the commit and PR. Then verify the
   preview, merge, verify `/report` live, uninstall the Mac report job, update the vault.
+
+### 2026-12-28 — Claude Code (live, and call follow-up)
+
+- Completed: #26 merged and deployed. Live checks: `/report` 401 without or with a wrong
+  password, 404 on hanfordhvac.com, in robots.txt disallow, absent from the sitemap. Push
+  route sent one test notification (`{"sent":true}`). Mac report job uninstalled. Owner
+  opened the page and saw the call counts.
+- Root cause of the hung jobs: since Node was upgraded by Homebrew on 2026-12-20, launchd
+  jobs block forever opening `~/Documents/gsc_client_secrets.json` (macOS privacy
+  protection; a process sample showed the main thread inside `open`). Copied the file to
+  `~/.lead-sites/gsc_client_secrets.json`, exported `GSC_OAUTH_SECRETS_FILE` in
+  `~/.lead-sites/watchdog-run.sh` and `content-run.sh`; the watchdog then completed a deep
+  run (34 checks). This branch makes `gsc.mjs` prefer that copy, so reinstalling keeps it.
+- Follow-up on branch `call-visibility`: the forwarded call now shows the tracking number
+  as caller ID (owner's phone was sending unknown callers to voicemail: 6 of 9 Hanford
+  calls were "answered" for exactly the 12 s whisper with no key press); the report page
+  lists recent calls per site with caller, length and outcome; `AGENTS.md` updated.
+- Validation: `npm test` 148 passed; lint clean; build ok; local run shows the Hanford
+  call list from Twilio and "No calls yet" for Merced.
+- Skipped: A real call through the new caller ID. Vault pages not yet updated. The four
+  ntfy pushes in the Mac scripts still have no timeout. The content job has not run under
+  launchd since the fix (next: Monday 07:30). Off-site job writes to the iCloud vault and
+  may hit the same macOS block; untested.
+- Surprises or risks: "Answered" is inferred from a forwarded leg longer than 15 s; a very
+  short answered call reads as "Not picked up". Merced: 18 of 24 pages indexed.
+- Next step: Owner merges the follow-up PR, saves both tracking numbers as contacts and
+  places a test call to each. Then update the vault pages.
