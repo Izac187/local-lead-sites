@@ -9,6 +9,8 @@
 // trade, classification, area: for the off-site brief (contractor prospects and pitch).
 // partner: the contractor who takes the site's enquiries, once one has signed:
 //   { name, licenseNumber, classification, address, phone, reviewUrl? }. null until then.
+// reportPage: true on the one site that hosts the private report at /report; the
+// watchdog checks it is there and locked.
 export const REPORT_SITES = {
   merced: {
     name: "Merced Roofing Pros",
@@ -17,6 +19,7 @@ export const REPORT_SITES = {
     twilioNumber: "+12097216269",
     contentFiles: ["lib/blogPosts.data.ts", "lib/servicePages.data.ts", "lib/cities.data.ts", "lib/config.data.ts"],
     vercelHost: "merced-roofing-pros.vercel.app",
+    reportPage: true,
     trade: "roofing",
     classification: "C-39",
     area: "Merced County, CA (Merced, Atwater, Los Banos, Livingston, Chowchilla, Winton)",

@@ -52,6 +52,13 @@ export function voice(res) {
   return bad(res.status === 404 ? "phone webhook is not configured" : `phone webhook answered HTTP ${res.status}`);
 }
 
+/** The private report page must exist and refuse a caller with no password. */
+export function locked(res) {
+  if (res.error) return bad(`no answer (${res.error})`);
+  if (res.status === 401) return PASS;
+  return bad(res.status === 200 ? "open without a password" : `HTTP ${res.status}`);
+}
+
 export function health(res) {
   if (res.error) return bad(`no answer (${res.error})`);
   if (res.status === 404) return bad("health endpoint not answering (token unset or wrong)");

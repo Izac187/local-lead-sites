@@ -83,6 +83,7 @@ async function quick(slug, site) {
   if (site.twilioNumber) {
     add(`${slug}:voice`, `${site.name}: phone webhook`, check.voice(await probe.request(`${base}/api/voice`, { method: "POST", body: "watchdog=1", headers: { "Content-Type": "application/x-www-form-urlencoded" } })));
   }
+  if (site.reportPage) add(`${slug}:report`, `${site.name}: report page`, check.locked(await probe.request(`${base}/report`)));
   return sitemap.status === 200 ? parseSitemap(sitemap.body) : [];
 }
 
@@ -121,7 +122,6 @@ async function deepGlobal() {
   const status = await probe.mainStatus(ROOT);
   add("deploy", "Production deployment", status ? check.deploy(status) : { ok: null, detail: "" }, 1);
   const mtime = (file) => (fs.existsSync(file) ? fs.statSync(file).mtimeMs : undefined);
-  add("job:report", "Weekly report job", check.job(mtime(path.join(HOME, ".lead-sites-report/report.log")), now), 1);
   add("job:content", "Content pipeline job", check.job(mtime(path.join(HOME, ".lead-sites/content.log")), now), 1);
 }
 

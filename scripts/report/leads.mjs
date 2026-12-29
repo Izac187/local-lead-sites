@@ -19,6 +19,7 @@ export function countFormLeads(emails, siteNames, period) {
   return counts;
 }
 
+const TIMEOUT_MS = 30_000;
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
 /** All sent emails back to `since` (YYYY-MM-DD), newest first. */
@@ -29,7 +30,7 @@ export async function fetchSentEmails(apiKey, since) {
     const url = new URL("https://api.resend.com/emails");
     url.searchParams.set("limit", "100");
     if (after) url.searchParams.set("after", after);
-    const res = await fetch(url, { headers: { Authorization: `Bearer ${apiKey}` } });
+    const res = await fetch(url, { headers: { Authorization: `Bearer ${apiKey}` }, signal: AbortSignal.timeout(TIMEOUT_MS) });
     if (!res.ok) throw new Error(`Resend list emails: HTTP ${res.status}`);
     const { data, has_more } = await res.json();
     emails.push(...data);
@@ -47,7 +48,7 @@ export async function fetchCallDates(sid, token, number, since) {
   const dates = [];
   let next = `/2010-04-01/Accounts/${sid}/Calls.json?PageSize=1000&To=${encodeURIComponent(number)}&StartTime%3E=${since}`;
   while (next) {
-    const res = await fetch(`https://api.twilio.com${next}`, { headers: { Authorization: auth } });
+    const res = await fetch(`https://api.twilio.com${next}`, { headers: { Authorization: auth }, signal: AbortSignal.timeout(TIMEOUT_MS) });
     if (!res.ok) throw new Error(`Twilio call log: HTTP ${res.status}`);
     const body = await res.json();
     for (const call of body.calls) {

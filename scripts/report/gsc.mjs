@@ -1,21 +1,25 @@
-// Read-only Search Console access with plain fetch. Reuses the login the installed
-// Search Console connector already holds (client file + cached refresh token); it
-// never writes either file.
+// Read-only Search Console access with plain fetch. Signs in with the login the
+// installed Search Console connector holds (client file + cached refresh token); it
+// never writes either file. That login stops expiring once the Google OAuth app is
+// published (in "testing" mode it lapses every 7 days). A service-account key is used
+// instead only when GSC_SERVICE_ACCOUNT_FILE names one: Search Console currently refuses
+// to add newly created service accounts as users ("email not found").
 
 import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
+import { serviceAccountToken } from "./serviceAccount.mjs";
 
 const SECRETS_FILE = process.env.GSC_OAUTH_SECRETS_FILE ?? path.join(os.homedir(), "Documents/gsc_client_secrets.json");
 const TOKEN_FILE = path.join(os.homedir(), ".gsc-mcp/oauth-token.json");
+const TIMEOUT_MS = 30_000; // a request with no timeout once hung a scheduled run for a week
 
-export async function accessToken() {
-  const secrets = JSON.parse(fs.readFileSync(SECRETS_FILE, "utf8"));
-  const { client_id, client_secret } = secrets.installed ?? secrets.web;
-  const { refresh_token } = JSON.parse(fs.readFileSync(TOKEN_FILE, "utf8"));
-  const res = await fetch("https://oauth2.googleapis.com/token", {
+/** Exchanges an OAuth refresh token for a one-hour access token. */
+export async function oauthToken({ client_id, client_secret, refresh_token }, fetchImpl = fetch) {
+  const res = await fetchImpl("https://oauth2.googleapis.com/token", {
     method: "POST",
     body: new URLSearchParams({ client_id, client_secret, refresh_token, grant_type: "refresh_token" }),
+    signal: AbortSignal.timeout(TIMEOUT_MS),
   });
   const body = await res.json();
   if (body.error === "invalid_grant") {
@@ -23,6 +27,15 @@ export async function accessToken() {
   }
   if (!res.ok) throw new Error(`Google token refresh: HTTP ${res.status} ${body.error ?? ""}`);
   return body.access_token;
+}
+
+export async function accessToken() {
+  const keyFile = process.env.GSC_SERVICE_ACCOUNT_FILE;
+  if (keyFile) return serviceAccountToken(fs.readFileSync(keyFile, "utf8"));
+  const secrets = JSON.parse(fs.readFileSync(SECRETS_FILE, "utf8"));
+  const { client_id, client_secret } = secrets.installed ?? secrets.web;
+  const { refresh_token } = JSON.parse(fs.readFileSync(TOKEN_FILE, "utf8"));
+  return oauthToken({ client_id, client_secret, refresh_token });
 }
 
 async function query(token, property, period, dimensions) {
@@ -34,6 +47,7 @@ async function query(token, property, period, dimensions) {
         method: "POST",
         headers: { Authorization: `Bearer ${token}`, "Content-Type": "application/json" },
         body: JSON.stringify({ startDate: period.start, endDate: period.end, dimensions, rowLimit: 25000, startRow }),
+        signal: AbortSignal.timeout(TIMEOUT_MS),
       },
     );
     if (!res.ok) throw new Error(`Search Console ${property}: HTTP ${res.status}`);

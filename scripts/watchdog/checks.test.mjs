@@ -95,6 +95,13 @@ describe("daily checks", () => {
     expect(check.deploy("pending").ok).toBe(true);
     expect(check.deploy("failure").ok).toBe(false);
   });
+  it("locked: passes only when the report page asks for a password", () => {
+    expect(check.locked({ status: 401 }).ok).toBe(true);
+    expect(check.locked({ status: 200 })).toEqual({ ok: false, detail: "open without a password" });
+    expect(check.locked({ status: 404 })).toEqual({ ok: false, detail: "HTTP 404" });
+    expect(check.locked({ error: "timeout" })).toEqual({ ok: false, detail: "no answer (timeout)" });
+  });
+
   it("job: fails when the log is older than allowed", () => {
     expect(check.job(NOW - 3 * DAY, NOW).ok).toBe(true);
     expect(check.job(NOW - 9 * DAY, NOW)).toEqual({ ok: false, detail: "last ran 9 days ago" });
