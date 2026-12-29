@@ -13,7 +13,7 @@ import {
   unseenPages,
 } from "@/scripts/report/analyze.mjs";
 import { fetchSiteData, oauthToken } from "@/scripts/report/gsc.mjs";
-import { countFormLeads, countInPeriod, fetchCallDates, fetchSentEmails } from "@/scripts/report/leads.mjs";
+import { countFormLeads, countInPeriod, fetchCallDates, fetchCallLog, fetchSentEmails } from "@/scripts/report/leads.mjs";
 import { serviceAccountToken } from "@/scripts/report/serviceAccount.mjs";
 
 export interface Period {
@@ -78,9 +78,25 @@ export interface QueryRow {
   page: string;
 }
 
+/** One inbound call to a site's tracking number. */
+export interface CallEntry {
+  start: string;
+  from: string;
+  seconds: number;
+  outcome: string;
+}
+
 export type SiteReport =
   | { slug: string; name: string; status: "not-live" }
-  | { slug: string; name: string; status: "live"; search: Search | { error: string }; forms: Count; calls: Count };
+  | {
+      slug: string;
+      name: string;
+      status: "live";
+      search: Search | { error: string };
+      forms: Count;
+      calls: Count;
+      recentCalls: CallEntry[] | { unavailable: string };
+    };
 
 export interface Report {
   date: string;
@@ -96,6 +112,7 @@ export interface Deps {
   sitemap: (url: string) => Promise<string>;
   sentEmails: ((since: string) => Promise<SentEmail[]>) | null;
   callDates: ((number: string, since: string) => Promise<string[]>) | null;
+  callLog: ((number: string, since: string) => Promise<CallEntry[]>) | null;
 }
 
 const message = (err: unknown) => (err instanceof Error ? err.message : String(err));
@@ -152,12 +169,22 @@ export async function buildReport(sites: SiteInput[], today: Date, deps: Deps): 
     }
   }
 
+  async function recentCalls(site: SiteInput): Promise<CallEntry[] | { unavailable: string }> {
+    if (!site.twilioNumber) return { unavailable: "no tracked number" };
+    if (!deps.callLog) return { unavailable: "not set up" };
+    try {
+      return await deps.callLog(site.twilioNumber, since);
+    } catch (err) {
+      return { unavailable: message(err) };
+    }
+  }
+
   const reports = await Promise.all(
     sites.map(async (site): Promise<SiteReport> => {
       const { slug, name, property } = site;
       if (!property) return { slug, name, status: "not-live" };
-      const [s, f, c] = await Promise.all([search({ ...site, property }), forms(site), calls(site)]);
-      return { slug, name, status: "live", search: s, forms: f, calls: c };
+      const [s, f, c, r] = await Promise.all([search({ ...site, property }), forms(site), calls(site), recentCalls(site)]);
+      return { slug, name, status: "live", search: s, forms: f, calls: c, recentCalls: r };
     }),
   );
 
@@ -190,6 +217,7 @@ export function depsFromEnv(env: Env): Deps {
     },
     sentEmails: resend ? (since) => fetchSentEmails(resend, since) : null,
     callDates: sid && twilio ? (number, since) => fetchCallDates(sid, twilio, number, since) : null,
+    callLog: sid && twilio ? (number, since) => fetchCallLog(sid, twilio, number, since) : null,
   };
 }
 

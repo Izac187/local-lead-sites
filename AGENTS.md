@@ -66,20 +66,23 @@ gstack 1.109 (2026-12-08) renamed /ship to /gstack-ship and /verify to /build-ch
 - Hanford HVAC Vercel project: izac187s-projects/hanford-hvac-pros (prj_rzkItL3TLaPcOHXMUmbdX6gufwq5), same repo, env NEXT_PUBLIC_SITE=hanford-hvac. Created 2026-11-17; live at https://hanford-hvac-pros.vercel.app, no custom domain yet. Needs RESEND_API_KEY, LEAD_EMAIL, SITE_DOMAIN once the domain exists.
 - Hanford domain: hanfordhvac.com (bought on Vercel 2026-12-07, attached to hanford-hvac-pros, www 308 → apex, SITE_DOMAIN set).
 - Shared lead sender: apexvalleyleads.com (Vercel, 2026-12-07). `LEAD_FROM_EMAIL` env overrides the per-site `noreply@<domain>` sender; set it on every site project once the domain is verified in Resend.
-- Hanford phone: Twilio (559) 796-1710 (bought 2026-12-07). Calls hit `/api/voice` (whisper, press 1 to connect, voicemail; needs `TWILIO_AUTH_TOKEN` + `CALL_FORWARD_TO` on the site project, 404 when unset). The Twilio Studio flow "Hanford HVAC forward" is only the fallback URL. Twilio credentials are in `~/.twilio-hanford.env` on the owner's machine only. SMS is off until A2P 10DLC is registered. Voicemail emails attach the mp3 (downloaded with the auth token) because Twilio recording URLs return 401 without the account login.
+- Hanford phone: Twilio (559) 796-1710 (bought 2026-12-07). Calls hit `/api/voice` (whisper, press 1 to connect, voicemail; the owner's phone shows the tracking number as caller ID, so save each tracking number as a contact; needs `TWILIO_AUTH_TOKEN` + `CALL_FORWARD_TO` on the site project, 404 when unset). The Twilio Studio flow "Hanford HVAC forward" is only the fallback URL. Twilio credentials are in `~/.twilio-hanford.env` on the owner's machine only. SMS is off until A2P 10DLC is registered. Voicemail emails attach the mp3 (downloaded with the auth token) because Twilio recording URLs return 401 without the account login.
 - Vercel MCP cannot write production env vars (403); use `vercel env add <KEY> production --project <name>` with the value on stdin.
 - Multi-site rule: one repo, one Vercel project per site. New site = config/sites/<slug>/ + registry entry + Vercel project with NEXT_PUBLIC_SITE=<slug>.
 
 <!-- agent-handoff-protocol:v1 -->
-## Weekly report (read-only)
+## Report page (read-only, private)
 
-- `node scripts/weekly-report.mjs --dry-run` prints the report; without the flag it writes `Reports/Lead Sites <date>.md` to the Obsidian vault and pushes to the Mission Control ntfy topic. It never changes a site.
-- `--json` prints the analysed report as JSON; the content pipeline reads it.
-- Scheduled by launchd `com.ias.lead-sites-report` (Mondays 07:00). Install or remove with `scripts/report/install.sh [--uninstall]`. Log: `~/.lead-sites-report/report.log`.
+- `https://mercedroofingpro.com/report` shows every site's Search Console numbers, calls, form leads, pages in Google, recent calls and search opportunities, fetched when opened (report cached 15 minutes, indexing 24 hours). It replaced the Monday report job on the Mac on 2026-12-28.
+- Guarded by Basic auth in `middleware.ts`. Only the project with `REPORT_PASSWORD` has the page; elsewhere it answers 404. It is `noindex`, disallowed in robots.txt and not in the sitemap.
+- Code: `app/report/page.tsx`, `lib/report/` (assembly, cache, push text), reusing the analysis in `scripts/report/`. One failing source shows as unavailable; the rest still renders.
+- Settings on `merced-roofing-pros` (production, sensitive): `REPORT_PASSWORD`, `GSC_OAUTH_CLIENT_ID`, `GSC_OAUTH_CLIENT_SECRET`, `GSC_OAUTH_REFRESH_TOKEN`, `RESEND_REPORT_API_KEY`, `TWILIO_ACCOUNT_SID`, `TWILIO_AUTH_TOKEN`, `NTFY_TOPIC`, `CRON_SECRET`. If the owner's Google login is revoked, sign in again and update `GSC_OAUTH_REFRESH_TOKEN`.
+- Monday push: the cron in `vercel.json` calls `/api/report/push` (Mondays 15:00 UTC), which sends one ntfy push linking to the page. 404 without `CRON_SECRET` and `NTFY_TOPIC`.
+- `node scripts/weekly-report.mjs --dry-run` still prints the report on the Mac and `--json` feeds the content pipeline. It is no longer scheduled.
 - New site: add it to `scripts/report/sites.mjs` (a test fails until you do). Domain properties use the `sc-domain:` form.
-- Search Console access reuses the connector's saved login (`~/.gsc-mcp/oauth-token.json`). It lapses every 7 days while the Google OAuth app is in testing mode; the report then says "Search Console login expired".
-- Form leads need a full-access Resend key as `RESEND_REPORT_API_KEY` in `~/.twilio-hanford.env`; the sites' `RESEND_API_KEY` is send-only. Calls come from the Twilio call log.
-- Tests for the report live beside the code as `scripts/report/*.test.mjs` and run with `npm test`.
+- Search Console access on the Mac: the connector's saved login (`~/.gsc-mcp/oauth-token.json`) with the client file at `~/.lead-sites/gsc_client_secrets.json`. The Google OAuth app was published on 2026-12-28, so the login no longer lapses every 7 days. Keep files the scheduled jobs read out of `~/Documents`, `~/Desktop` and `~/Downloads`: macOS blocks background jobs there and the read hangs forever.
+- Form leads need a full-access Resend key (`RESEND_REPORT_API_KEY`); the sites' `RESEND_API_KEY` is send-only. Calls and the recent-calls list come from the Twilio call log.
+- Tests live beside the code (`scripts/report/*.test.mjs`, `lib/report/*.test.ts`) and run with `npm test`.
 
 ## Content pipeline (opens pull requests, never merges)
 
@@ -93,13 +96,13 @@ gstack 1.109 (2026-12-08) renamed /ship to /gstack-ship and /verify to /build-ch
 ## Health watchdog (read-only)
 
 - `node scripts/watchdog.mjs --dry-run --deep` prints every check for both live sites and writes nothing. Without `--dry-run` it updates `~/.lead-sites/watchdog-state.json` and pushes on changes only. `--site <slug>` limits it to one site.
-- Every run: key pages, sitemap, robots, `www` and `*.vercel.app` redirects, lead form endpoint, phone webhook, `/api/health`. Once a day (first run after 06:00, or `--deep`): indexing of every sitemap URL, Twilio number, domain expiry, latest production deployment, Search Console login, Monday jobs.
+- Every run: key pages, sitemap, robots, `www` and `*.vercel.app` redirects, lead form endpoint, phone webhook, `/api/health`. Once a day (first run after 06:00, or `--deep`): indexing of every sitemap URL, Twilio number, domain expiry, latest production deployment, Search Console login, the Monday content job.
 - Alerts (`scripts/watchdog/state.mjs`): two failures in a row before a push, one push on recovery, one reminder a day while open. A check that could not run changes nothing. If the Mac is offline the run is skipped.
 - `/api/health` (`lib/health.ts`) returns flags only and answers 404 unless the caller sends `WATCHDOG_TOKEN` in `x-watchdog-token`. The token is a production env var on each site's Vercel project and in `~/.lead-sites/watchdog.env` on the owner's Mac. A new site project needs it too.
 - The lead form is probed with a malformed body (expects 400) and the voice webhook unsigned (expects 403), so no check creates a lead or a call.
 - New site: add `vercelHost` and `keyPages` in `scripts/report/sites.mjs` (a test fails until you do).
 - Schedule: `scripts/watchdog/install.sh [--uninstall]` installs launchd `com.ias.lead-sites-watchdog` (every 15 minutes, from the clone at `~/.lead-sites/repo`). Log: `~/.lead-sites/watchdog.log`.
-- The weekly report reads the state file and adds "Indexed: X of Y sitemap pages" and open problems per site.
+- It also checks that `/report` on the site marked `reportPage: true` in `scripts/report/sites.mjs` answers 401 without a password.
 
 ## Off-site brief (drafts only, never sends)
 

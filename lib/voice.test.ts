@@ -31,6 +31,15 @@ describe("twilio signature", () => {
 });
 
 describe("voiceTwiml", () => {
+  it("incoming: shows the tracking number that was called as the caller ID", () => {
+    expect(voiceTwiml("incoming", { To: "+15597961710", From: "+12095550100" }, cfg)).toContain('<Dial callerId="+15597961710" ');
+  });
+
+  it("incoming: sets no caller ID when Twilio's To is missing or not a number", () => {
+    expect(voiceTwiml("incoming", {}, cfg)).toContain("<Dial timeout=");
+    expect(voiceTwiml("incoming", { To: '"><Say>x' }, cfg)).toContain("<Dial timeout=");
+  });
+
   it("incoming: dials the owner with a whisper and a follow-up action", () => {
     const xml = voiceTwiml("incoming", {}, cfg)!;
     expect(xml).toContain('<Number url="https://example.com/api/voice?step=whisper">+15550001111</Number>');

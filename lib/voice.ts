@@ -62,15 +62,20 @@ const xml = (body: string) => `<?xml version="1.0" encoding="UTF-8"?><Response>$
  * incoming -> ring the owner; whisper -> played to the owner, who presses 1;
  * accept -> bridge or drop; after -> voicemail if never bridged; recorded -> goodbye.
  * Pressing 1 keeps the owner's personal voicemail from "answering" the call.
+ * The owner's phone shows the tracking number that was called (Twilio's "To"), not the
+ * stranger's number: saved as a contact, it rings through "silence unknown callers"
+ * and says which site the lead is for. The caller's number is in the report and emails.
  */
 export function voiceTwiml(step: string, params: Params, cfg: VoiceConfig): string | null {
   const url = (s: string) => `${cfg.baseUrl}?step=${s}`;
   switch (step) {
-    case "incoming":
+    case "incoming": {
+      const callerId = /^\+\d{8,15}$/.test(params.To ?? "") ? ` callerId="${params.To}"` : "";
       return xml(
-        `<Dial timeout="20" answerOnBridge="true" action="${url("after")}">` +
+        `<Dial${callerId} timeout="20" answerOnBridge="true" action="${url("after")}">` +
           `<Number url="${url("whisper")}">${cfg.forwardTo}</Number></Dial>`
       );
+    }
     case "whisper":
       return xml(
         `<Gather numDigits="1" timeout="8" action="${url("accept")}">` +

@@ -13,8 +13,9 @@ const report = {
       search: { scorecard: { current: totals, previous: totals, change: { clicks: 0, impressions: 0, impressionsPct: 0, position: 0 } }, opportunities: { strikingDistance: [], buried: [], cannibalized: [], decaying: [], unseenPages: [] } },
       forms: { current: 2, previous: 0 },
       calls: { unavailable: "no tracked number" },
+      recentCalls: { unavailable: "no tracked number" },
     },
-    { slug: "b", name: "Site B", status: "live", search: { error: "no access" }, forms: { current: 0, previous: 0 }, calls: { current: 5, previous: 1 } },
+    { slug: "b", name: "Site B", status: "live", search: { error: "no access" }, forms: { current: 0, previous: 0 }, calls: { current: 5, previous: 1 }, recentCalls: [] },
     { slug: "c", name: "Site C", status: "not-live" },
   ],
 } as Report;

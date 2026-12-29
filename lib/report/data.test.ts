@@ -21,6 +21,7 @@ const deps = (over: Partial<Deps> = {}): Deps => ({
     { id: "2", subject: "New Lead: Al | Site A", created_at: "2026-11-10T10:00:00Z" },
   ],
   callDates: async () => ["2026-12-21", "2026-12-22", "2026-11-05"],
+  callLog: async () => [{ start: "2026-12-22T18:00:00.000Z", from: "+12095550100", seconds: 80, outcome: "Answered" }],
   ...over,
 });
 
@@ -36,6 +37,15 @@ describe("buildReport", () => {
     expect(a.search.opportunities.strikingDistance[0].query).toBe("roof repair");
     expect(a.search.opportunities.unseenPages).toEqual(["https://a.example/about"]);
     expect(a.forms).toEqual({ current: 1, previous: 1 });
+    expect(a.calls).toEqual({ current: 2, previous: 1 });
+    expect(a.recentCalls).toEqual([{ start: "2026-12-22T18:00:00.000Z", from: "+12095550100", seconds: 80, outcome: "Answered" }]);
+  });
+
+  it("says why the call list is missing without failing the rest", async () => {
+    const report = await buildReport(sites, today, deps({ callLog: async () => Promise.reject(new Error("Twilio call log: HTTP 401")) }));
+    const a = report.sites[0];
+    if (a.status !== "live") throw new Error("expected live");
+    expect(a.recentCalls).toEqual({ unavailable: "Twilio call log: HTTP 401" });
     expect(a.calls).toEqual({ current: 2, previous: 1 });
   });
 

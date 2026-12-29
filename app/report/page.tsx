@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
-import type { Count, QueryRow, Search, SiteReport } from "@/lib/report/data";
+import type { CallEntry, Count, QueryRow, Search, SiteReport } from "@/lib/report/data";
 import { cachedIndexed, cachedReport } from "@/lib/report/load";
 
 // Private report for the site owner: guarded by middleware.ts, hidden from search.
@@ -179,32 +179,67 @@ function Table({ head, rows }: { head: string[]; rows: React.ReactNode[][] }) {
 
 const queryRows = (rows: QueryRow[]) => rows.map((q) => [q.query, q.position.toFixed(1), num(q.impressions), pathOf(q.page)]);
 
-function Opportunities({ site }: { site: SiteReport }) {
-  if (site.status !== "live" || "error" in site.search) return null;
-  const o = site.search.opportunities;
-  const empty = !o.strikingDistance.length && !o.buried.length && !o.cannibalized.length && !o.decaying.length && !o.unseenPages.length;
+const callTime = (iso: string) =>
+  new Date(iso).toLocaleString("en-US", { timeZone: "America/Los_Angeles", weekday: "short", month: "short", day: "numeric", hour: "numeric", minute: "2-digit" });
+const phone = (n: string) => {
+  const m = /^\+1(\d{3})(\d{3})(\d{4})$/.exec(n);
+  return m ? `(${m[1]}) ${m[2]}-${m[3]}` : n || "Hidden number";
+};
+const length = (s: number) => (s >= 60 ? `${Math.floor(s / 60)}m ${s % 60}s` : `${s}s`);
+
+function Calls({ calls }: { calls: CallEntry[] | { unavailable: string } }) {
+  const note = "Calls to this site's tracked number since the start of the comparison period, newest first. Times are Pacific.";
+  if ("unavailable" in calls) {
+    return (
+      <Block title="Recent calls" note={note}>
+        <p style={{ color: "var(--muted)" }}>Not available: {calls.unavailable}</p>
+      </Block>
+    );
+  }
+  return (
+    <Block title="Recent calls" note={note}>
+      {calls.length === 0 ? (
+        <p style={{ color: "var(--muted)" }}>No calls yet.</p>
+      ) : (
+        <Table
+          head={["When", "Caller", "Length", "What happened"]}
+          rows={calls.map((c) => [
+            callTime(c.start),
+            phone(c.from),
+            length(c.seconds),
+            <span key="o" style={{ color: c.outcome === "Answered" ? "var(--success)" : c.outcome.startsWith("Voicemail") ? "var(--text)" : "var(--error)" }}>
+              {c.outcome}
+            </span>,
+          ])}
+        />
+      )}
+    </Block>
+  );
+}
+
+function SiteSection({ site }: { site: SiteReport }) {
+  if (site.status !== "live") return null;
+  const o = "error" in site.search ? null : site.search.opportunities;
+  const empty = o && !o.strikingDistance.length && !o.buried.length && !o.cannibalized.length && !o.decaying.length && !o.unseenPages.length;
   return (
     <section className="mt-12" aria-labelledby={`${site.slug}-heading`}>
       <h2 id={`${site.slug}-heading`} className="font-display text-3xl">
         {site.name}
       </h2>
-      {empty && (
-        <p className="mt-3" style={{ color: "var(--muted)" }}>
-          Nothing above the thresholds this period.
-        </p>
-      )}
       <div className="mt-5 grid gap-8">
-        {o.strikingDistance.length > 0 && (
+        <Calls calls={site.recentCalls} />
+        {empty && <p style={{ color: "var(--muted)" }}>No search opportunities above the thresholds this period.</p>}
+        {o && o.strikingDistance.length > 0 && (
           <Block title="Close to page one" note="Searches where the site sits at position 5 to 20. These are the nearest to real traffic.">
             <Table head={["Search", "Position", "Impressions", "Page shown"]} rows={queryRows(o.strikingDistance)} />
           </Block>
         )}
-        {o.buried.length > 0 && (
+        {o && o.buried.length > 0 && (
           <Block title="Buried past position 20" note="People search for these, but the site shows too far down to be seen.">
             <Table head={["Search", "Position", "Impressions", "Page shown"]} rows={queryRows(o.buried)} />
           </Block>
         )}
-        {o.cannibalized.length > 0 && (
+        {o && o.cannibalized.length > 0 && (
           <Block title="Split across competing pages" note="Google shows different pages of the site for the same search, which weakens each one.">
             <Table
               head={["Search", "Impressions", "Pages sharing it"]}
@@ -212,12 +247,12 @@ function Opportunities({ site }: { site: SiteReport }) {
             />
           </Block>
         )}
-        {o.decaying.length > 0 && (
+        {o && o.decaying.length > 0 && (
           <Block title="Losing impressions" note="Pages shown at least 30% less often than in the period before.">
             <Table head={["Page", "Before", "Now"]} rows={o.decaying.map((p) => [pathOf(p.page), num(p.previous), num(p.current)])} />
           </Block>
         )}
-        {o.unseenPages.length > 0 && (
+        {o && o.unseenPages.length > 0 && (
           <Block title="Pages with no impressions" note="Sitemap pages that never showed in search during the period.">
             <ul className="flex flex-wrap gap-2">
               {o.unseenPages.map((u) => (
@@ -259,7 +294,7 @@ export default async function ReportPage() {
           ))}
         </div>
         {report.sites.map((site) => (
-          <Opportunities key={site.slug} site={site} />
+          <SiteSection key={site.slug} site={site} />
         ))}
       </div>
     </div>

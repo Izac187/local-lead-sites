@@ -22,3 +22,20 @@ describe("countFormLeads", () => {
     });
   });
 });
+
+describe("callOutcome", () => {
+  it("is answered when a forwarded leg outlasts the press-1 message", async () => {
+    const { callOutcome } = await import("./leads.mjs");
+    expect(callOutcome([{ status: "completed", duration: "95" }], 0)).toBe("Answered");
+  });
+  it("reports a voicemail when nobody picked up and a message was left", async () => {
+    const { callOutcome } = await import("./leads.mjs");
+    expect(callOutcome([{ status: "completed", duration: "12" }], 5)).toBe("Voicemail left (5s)");
+  });
+  it("tells a call nobody picked up from one that ended before ringing", async () => {
+    const { callOutcome } = await import("./leads.mjs");
+    expect(callOutcome([{ status: "no-answer", duration: "0" }], 0)).toBe("Not picked up");
+    expect(callOutcome([{ status: "completed", duration: "12" }], 0)).toBe("Not picked up");
+    expect(callOutcome([], 0)).toBe("Hung up before it rang");
+  });
+});
