@@ -3,7 +3,7 @@ import { notFound } from "next/navigation";
 import Link from "next/link";
 import { getServiceBySlug, getAllServiceSlugs, servicePages } from "@/lib/servicePages";
 import { siteConfig } from "@/lib/config";
-import { cities } from "@/lib/cities";
+import { cities, cityPath } from "@/lib/cities";
 import LeadForm from "@/components/LeadForm";
 
 interface Props {
@@ -179,7 +179,7 @@ export default async function ServicePage({ params }: Props) {
               {cities.map((city) => (
                 <Link
                   key={city.citySlug}
-                  href={`/locations/${city.citySlug}`}
+                  href={cityPath(city.citySlug)}
                   className="rounded-full border border-gray-200 px-3 py-1 text-xs text-gray-600 hover:border-accent hover:text-accent-hover transition-colors"
                 >
                   {city.cityName}, CA

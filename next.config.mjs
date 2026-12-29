@@ -8,8 +8,13 @@ const canonicalDomain = process.env.SITE_DOMAIN;
 const nextConfig = {
   async redirects() {
     // Production only: preview deployments also live on *.vercel.app and must stay reachable.
-    if (process.env.VERCEL_ENV !== "production" || !canonicalDomain) return [];
+    // Merced: the homepage is the Merced page (siteConfig.homeCity in lib/config.data.ts),
+    // so its old city page moves there for good. Applies in every environment.
+    const merced = (process.env.NEXT_PUBLIC_SITE ?? "merced") === "merced";
+    const moved = merced ? [{ source: "/locations/merced", destination: "/", permanent: true }] : [];
+    if (process.env.VERCEL_ENV !== "production" || !canonicalDomain) return moved;
     return [
+      ...moved,
       {
         source: "/:path*",
         has: [{ type: "host", value: "(?<host>.*)\\.vercel\\.app" }],

@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import Link from "next/link";
-import { getCityBySlug, getAllCitySlugs } from "@/lib/cities";
+import { cityPath, getCityBySlug, getCityPageSlugs } from "@/lib/cities";
 import { getNearestCities } from "@/lib/geo";
 import { servicePages } from "@/lib/servicePages";
 import { siteConfig } from "@/lib/config";
@@ -30,7 +30,7 @@ interface Props {
 }
 
 export async function generateStaticParams() {
-  return getAllCitySlugs().map((citySlug) => ({ citySlug }));
+  return getCityPageSlugs().map((citySlug) => ({ citySlug }));
 }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
@@ -53,7 +53,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 export default async function LocationPage({ params }: Props) {
   const { citySlug } = await params;
   const city = getCityBySlug(citySlug);
-  if (!city) notFound();
+  if (!city || !getCityPageSlugs().includes(citySlug)) notFound();
   const v = cityVars(city);
 
   const jsonLd = {
@@ -249,7 +249,7 @@ export default async function LocationPage({ params }: Props) {
                 {nearbyOtherCities.map((c) => (
                   <Link
                     key={c.citySlug}
-                    href={`/locations/${c.citySlug}`}
+                    href={cityPath(c.citySlug)}
                     className="rounded-full border border-gray-200 px-4 py-1.5 text-sm text-gray-700 hover:border-accent hover:text-accent-hover transition-colors"
                   >
                     {c.cityName}, CA →

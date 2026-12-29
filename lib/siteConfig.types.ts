@@ -41,6 +41,19 @@ export interface SiteTheme {
 export interface SiteConfig {
   niche: string;
   city: string;
+  /**
+   * Set when the homepage is this city's page: /locations/<slug> then redirects to "/"
+   * (next.config.mjs) and the homepage shows a local section built from that city's data.
+   */
+  homeCity?: {
+    slug: string;
+    eyebrow: string;
+    heading: string;
+    paragraphs: string[];
+    areasLabel: string;
+    permitLabel: string;
+    links: { href: string; label: string }[];
+  };
   state: string;
   county: string;
   stateAbbr: string;

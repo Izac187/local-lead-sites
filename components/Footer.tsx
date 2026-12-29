@@ -4,7 +4,7 @@ import { Fragment } from "react";
 import Link from "next/link";
 import { siteConfig } from "@/lib/config";
 import { servicePages } from "@/lib/servicePages";
-import { cities } from "@/lib/cities";
+import { cities, cityPath } from "@/lib/cities";
 
 export default function Footer() {
   const year = new Date().getFullYear();
@@ -170,7 +170,7 @@ export default function Footer() {
               {cities.map((city) => (
                 <li key={city.citySlug}>
                   <Link
-                    href={`/locations/${city.citySlug}`}
+                    href={cityPath(city.citySlug)}
                     style={{
                       color: "rgba(var(--on-dark-rgb),0.6)",
                       fontSize: "0.875rem",

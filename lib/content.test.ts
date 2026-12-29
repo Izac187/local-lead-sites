@@ -43,7 +43,7 @@ function routes(b: SiteBundle): Set<string> {
     "/about",
     `/${b.config.locationLanding.slug}`,
     ...b.servicePages.map((s) => `/services/${s.slug}`),
-    ...b.cities.map((c) => `/locations/${c.citySlug}`),
+    ...b.cities.filter((c) => c.citySlug !== b.config.homeCity?.slug).map((c) => `/locations/${c.citySlug}`),
     ...b.blogPosts.map((p) => `/blog/${p.slug}`),
   ]);
 }

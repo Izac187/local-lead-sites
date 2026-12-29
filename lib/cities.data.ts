@@ -111,6 +111,22 @@ export const cities: CityData[] = [
     uniqueNote:
       "Winton is an unincorporated community; permits go through Merced County. Older ranch-style homes with low-slope roofs commonly need flat-roof conversion or TPO overlay systems.",
   },
+  {
+    citySlug: "planada",
+    cityName: "Planada",
+    county: "Merced County",
+    zipCodes: ["95365"],
+    latitude: 37.29083,
+    longitude: -120.31861,
+    weatherMaxTemp: 105,
+    localPoiMarkers: ["Highway 140 corridor", "Plainsburg Road", "Houlihan Park area"],
+    permitOfficeUrl: "https://www.countyofmerced.com/639/Building-Safety",
+    nearbyCity: "Merced",
+    population: 4164,
+    driveFromHub: "15 min",
+    uniqueNote:
+      "Planada is an unincorporated community east of Merced on Highway 140, so re-roof permits are issued by Merced County Building & Safety, not a city office. Summer heat here matches Merced's and wears shingles and underlayment the same way.",
+  },
 ];
 
 export default cities;

@@ -3,6 +3,24 @@ import type { SiteConfig } from "@/lib/siteConfig.types";
 export const siteConfig = {
   niche: "Roofing",
   city: "Merced",
+  // The homepage is the Merced page. /locations/merced redirects here (next.config.mjs).
+  homeCity: {
+    slug: "merced",
+    eyebrow: "Local Roofing",
+    heading: "Roofing Contractors in Merced, CA",
+    paragraphs: [
+      "Merced Roofing Pros handles roof repairs, leaks and full replacements for Merced homeowners, with licensed C-39 roofers. Tell us what is wrong and a local roofer calls you back, Mon–Sat, 7am–8pm.",
+    ],
+    areasLabel: "Neighborhoods and ZIP codes covered",
+    permitLabel: "City of Merced Building Division (re-roof permits)",
+    links: [
+      { href: "/services/roof-repair", label: "Roof repair and leak repair" },
+      { href: "/services/emergency-roof-repair", label: "Emergency roof repair" },
+      { href: "/services/roof-replacement", label: "Roof replacement" },
+      { href: "/services/storm-damage", label: "Storm damage repair" },
+      { href: "/locations", label: "All service areas" },
+    ],
+  },
   state: "CA",
   county: "Merced County",
   stateAbbr: "CA",
@@ -22,7 +40,7 @@ export const siteConfig = {
     zip: "95340",
   },
 
-  serviceArea: ["Merced", "Atwater", "Livingston", "Los Banos", "Winton", "Delhi"],
+  serviceArea: ["Merced", "Atwater", "Livingston", "Los Banos", "Winton", "Planada", "Delhi"],
 
   services: [
     {
@@ -340,7 +358,7 @@ export const siteConfig = {
     metaTitle: "Roofing Contractor Merced CA | Merced Roofing Pros",
     metaDescription:
       "Local roofing contractor serving Merced, CA. Roof repair, replacement, and inspection. Free estimates, same-day response. Licensed & insured.",
-    canonicalPath: "/locations/merced",
+    canonicalPath: "/",
     h1: "Roofing Contractor — Merced, CA",
     heroSub:
       "Local roofing repair and replacement in Merced, Atwater, Livingston, and surrounding Central Valley communities. Free estimates. Licensed & insured.",
