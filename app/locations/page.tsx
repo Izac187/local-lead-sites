@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { cities } from "@/lib/cities";
+import { cities, cityPath } from "@/lib/cities";
 import { siteConfig } from "@/lib/config";
 import LeadForm from "@/components/LeadForm";
 
@@ -36,7 +36,7 @@ export default function LocationsPage() {
           {cities.map((city) => (
             <Link
               key={city.citySlug}
-              href={`/locations/${city.citySlug}`}
+              href={cityPath(city.citySlug)}
               className="group rounded-xl border border-gray-100 p-6 shadow-sm hover:shadow-md hover:border-accent-soft transition-all"
             >
               <p className="text-xs font-bold uppercase tracking-wider text-accent mb-1">

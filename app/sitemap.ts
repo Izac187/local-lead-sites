@@ -1,5 +1,5 @@
 import type { MetadataRoute } from "next";
-import { getAllCitySlugs } from "@/lib/cities";
+import { getCityPageSlugs } from "@/lib/cities";
 import { getAllServiceSlugs } from "@/lib/servicePages";
 import { getAllBlogSlugs } from "@/lib/blogPosts";
 import { siteConfig } from "@/lib/config";
@@ -7,7 +7,7 @@ import { siteConfig } from "@/lib/config";
 const BASE = `https://${siteConfig.domain}`;
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const citySlugs = getAllCitySlugs();
+  const citySlugs = getCityPageSlugs();
   const serviceSlugs = getAllServiceSlugs();
   const blogSlugs = getAllBlogSlugs();
 

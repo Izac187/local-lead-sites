@@ -24,7 +24,7 @@ export const REPORT_SITES = {
     classification: "C-39",
     area: "Merced County, CA (Merced, Atwater, Los Banos, Livingston, Chowchilla, Winton)",
     partner: null,
-    keyPages: ["/", "/services/roof-repair", "/locations/merced", "/blog/cost-of-roof-replacement-merced-ca-2026", "/calculator"],
+    keyPages: ["/", "/services/roof-repair", "/locations/atwater", "/blog/cost-of-roof-replacement-merced-ca-2026", "/calculator"],
   },
   "hanford-hvac": {
     name: "Hanford HVAC Pros",

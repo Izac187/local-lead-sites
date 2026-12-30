@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import LeadForm from "@/components/LeadForm";
+import { cities, cityPath } from "@/lib/cities";
 import { siteConfig } from "@/lib/config";
 import { servicePages } from "@/lib/servicePages";
 
@@ -69,15 +70,20 @@ export default function ServicesPage() {
             {siteConfig.pages.services.coverageNote}
           </p>
           <div className="flex flex-wrap gap-2">
-            {siteConfig.serviceArea.map((city) => (
-              <Link
-                key={city}
-                href={`/locations/${city.toLowerCase().replace(/\s+/g, "-")}`}
-                className="rounded-full border border-gray-200 px-3 py-1 text-xs text-gray-600 hover:border-accent hover:text-accent-hover transition-colors"
-              >
-                {city}, CA
-              </Link>
-            ))}
+            {siteConfig.serviceArea.map((name) => {
+              const city = cities.find((c) => c.cityName === name);
+              const pill = "rounded-full border border-gray-200 px-3 py-1 text-xs text-gray-600";
+              // Towns without a page of their own are listed, not linked.
+              return city ? (
+                <Link key={name} href={cityPath(city.citySlug)} className={`${pill} hover:border-accent hover:text-accent-hover transition-colors`}>
+                  {name}, CA
+                </Link>
+              ) : (
+                <span key={name} className={pill}>
+                  {name}, CA
+                </span>
+              );
+            })}
           </div>
         </div>
 

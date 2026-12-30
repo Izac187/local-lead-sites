@@ -3,7 +3,9 @@ import SplitHero from "@/components/SplitHero";
 import StickyMobileCTA from "@/components/StickyMobileCTA";
 import FAQSection from "@/components/FAQSection";
 import CalculatorSection from "@/components/CalculatorSection";
+import Link from "next/link";
 import { siteConfig } from "@/lib/config";
+import { getCityBySlug } from "@/lib/cities";
 
 export const metadata: Metadata = {
   title: { absolute: siteConfig.pages.home.metaTitle },
@@ -26,6 +28,9 @@ function MapPinIcon() {
 }
 
 export default function Home() {
+  const homeCity = siteConfig.homeCity;
+  const homeCityData = homeCity ? getCityBySlug(homeCity.slug) : undefined;
+
   return (
     <>
       <SplitHero />
@@ -197,6 +202,47 @@ export default function Home() {
           </div>
         </div>
       </section>
+
+      {/* Home city: the homepage doubles as this city's page (siteConfig.homeCity) */}
+      {homeCity && homeCityData && (
+        <section id="local" style={{ backgroundColor: "var(--surface)", paddingTop: 80, paddingBottom: 80 }}>
+          <div className="container-site" style={{ maxWidth: 880 }}>
+            <div className="eyebrow" style={{ marginBottom: 16 }}>
+              <span className="eyebrow-line" />
+              <span className="eyebrow-text">{homeCity.eyebrow}</span>
+            </div>
+            <h2 className="font-display text-balance" style={{ fontSize: "var(--display-lg)", color: "var(--text)", marginBottom: 24 }}>
+              {homeCity.heading}
+            </h2>
+            {[...homeCity.paragraphs, homeCityData.uniqueNote].map((para) => (
+              <p key={para} style={{ color: "var(--muted)", lineHeight: 1.7, marginBottom: 16, maxWidth: "65ch" }}>
+                {para}
+              </p>
+            ))}
+            <p style={{ color: "var(--text)", fontWeight: 600, marginTop: 24, marginBottom: 8 }}>{homeCity.areasLabel}</p>
+            <p style={{ color: "var(--muted)", lineHeight: 1.7, marginBottom: 24, maxWidth: "65ch" }}>
+              {[...homeCityData.localPoiMarkers, ...homeCityData.zipCodes].join(" · ")}
+            </p>
+            <ul style={{ listStyle: "none", padding: 0, display: "flex", flexWrap: "wrap", gap: "10px 24px", marginBottom: 24 }}>
+              {homeCity.links.map(({ href, label }) => (
+                <li key={href}>
+                  <Link href={href} style={{ color: "var(--ember)", fontWeight: 600, textDecoration: "underline", textUnderlineOffset: 3 }}>
+                    {label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+            <a
+              href={homeCityData.permitOfficeUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              style={{ color: "var(--muted)", fontSize: "0.875rem", textDecoration: "underline", textUnderlineOffset: 3 }}
+            >
+              {homeCity.permitLabel}
+            </a>
+          </div>
+        </section>
+      )}
 
       {/* FAQ */}
       <section id="faq" style={{ backgroundColor: "var(--bg)", paddingTop: 80, paddingBottom: 80 }}>

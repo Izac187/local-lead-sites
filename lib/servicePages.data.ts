@@ -52,13 +52,14 @@ export const servicePages: ServicePageData[] = [
     slug: "roof-repair",
     title: "Roof Repair",
     h1: "Roof Repair in Merced, CA",
-    metaTitle: "Roof Repair Merced CA | Same-Day Response | Merced Roofing Pros",
+    metaTitle: "Roof Repair & Leak Repair Merced CA | Merced Roofing Pros",
     metaDescription:
-      "Fast roof repair in Merced, CA. Leak detection, storm damage, missing shingles, flashing repair. Same-day response. Call (209) 721-6269.",
+      "Roof repair and roof leak repair in Merced, CA. Leaks, flashing, missing shingles and storm damage. Same-day response Mon–Sat. Call (209) 721-6269.",
     summary:
-      "Active leaks don't wait for business hours. Our repair crews cover Merced and surrounding Merced County communities, responding same day for roof leaks, missing shingles, damaged flashing, and storm-related damage.",
+      "Active leaks don't wait for business hours. Our repair crews cover Merced and surrounding Merced County communities, responding same day for roof leaks, missing shingles, damaged flashing, and storm-related damage. Most leaks start at a joint, not in the middle of the roof: flashing around a chimney, vent or skylight, a cracked pipe boot, or a valley. Finding that spot first is what keeps a repair from turning into a second visit.",
     bullets: [
       "Leak detection and active water intrusion containment",
+      "Roof leak repair at chimneys, vents, skylights, pipe boots and valleys",
       "Shingle repair and replacement (matching existing profiles)",
       "Step flashing, valley liner, and drip edge repair",
       "Fascia board and soffit dry rot remediation",
@@ -75,6 +76,18 @@ export const servicePages: ServicePageData[] = [
         a: "Minor repairs (1–2 shingles, small flashing fix) run $250–$600. More involved repairs involving underlayment, decking, or valley liners range from $800–$2,500. We provide a written estimate before any work begins.",
       },
       {
+        q: "My roof is leaking right now. What should I do before the roofer arrives?",
+        a: "Catch the water in a bucket and move furniture and electronics out from under it. If the ceiling is bulging, do not stand under it. Take photos of the stain and the damage for your insurer. Stay off the roof while it is wet. Then call: during business hours (Mon–Sat, 7am–8pm) an active leak gets a same-day response, and a tarp can stop the water until the permanent repair.",
+      },
+      {
+        q: "Where do roof leaks usually come from?",
+        a: "Most often from flashing around a chimney, wall, vent or skylight, from a cracked rubber boot around a plumbing pipe, or from a valley where two roof slopes meet. Missing or lifted shingles after wind are the next most common cause. The water stain inside is often several feet from where the water gets in, so the roof has to be checked from above.",
+      },
+      {
+        q: "Should I repair the leak or replace the whole roof?",
+        a: "Repair it when the damage is in one place and the rest of the roof is sound. Replacement is the better call when the roof is 20 or more years old, shingles are failing across the roof, or repairs no longer hold. A written estimate should say which one you are looking at and why.",
+      },
+      {
         q: "Can you match my existing shingles for a repair?",
         a: "In most cases yes. We carry common Central Valley shingle profiles in stock. If an exact match isn't available, we'll recommend the closest available option and document it in writing.",
       },
@@ -87,13 +100,13 @@ export const servicePages: ServicePageData[] = [
     slug: "emergency-roof-repair",
     title: "Emergency Roof Repair",
     h1: "Emergency Roof Repair — Merced County",
-    metaTitle: "Emergency Roof Repair Merced CA | Same-Day Tarping | Merced Roofing Pros",
+    metaTitle: "Emergency Roof Repair Merced CA | Merced Roofing Pros",
     metaDescription:
       "Emergency roof repair in Merced, CA. Active leaks, storm damage, fallen debris. Same-day tarping and repair. Call now: (209) 721-6269.",
     summary:
       "When a storm hits the Central Valley or a branch punches through your roof, you need a crew on-site fast. We dispatch emergency tarp teams and repair crews across Merced, Atwater, Los Banos, and Livingston — same day, Mon–Sat.",
     bullets: [
-      "Emergency roof tarping to stop active water intrusion",
+      "Emergency roof leak repair and tarping to stop active water intrusion",
       "Storm damage containment — wind, hail, fallen tree limbs",
       "Debris removal and structural damage assessment",
       "Photo documentation for insurance claims",
@@ -101,6 +114,10 @@ export const servicePages: ServicePageData[] = [
       "Permanent repair or replacement follow-up scheduled immediately",
     ],
     faqs: [
+      {
+        q: "What counts as a roofing emergency?",
+        a: "Water coming into the house, a hole or missing section after wind or a fallen branch, or a sagging ceiling. These get worse by the hour and should be tarped the same day. A stain that has not grown, or a few lifted shingles in dry weather, can wait for a normal repair visit.",
+      },
       {
         q: "Do you offer 24/7 emergency roof repair?",
         a: "We operate Mon–Sat, 7am–8pm. For after-hours emergencies, leave a message and a crew lead will call back first thing in the morning. Most emergency tarp calls are handled same day during business hours.",
